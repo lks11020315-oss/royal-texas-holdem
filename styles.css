@@ -22,7 +22,30 @@
   --panel-border: rgba(255, 224, 178, 0.14);
 }
 
-/* Skin 0 (Default): 蛋仔派对 (Eggy Party Toy-Capsule Lounge) */
+/* Skin 0 (Default): 皇家名流 (Casino Royale 3D Realistic VIP) */
+body.skin-vip3d {
+  --bg-deep: #09060a;
+  --bg-radial: #28101c;
+  --lamp-color: rgba(255, 206, 128, 0.25);
+  --felt-light: #165e42;
+  --felt-mid: #0c3d2a;
+  --felt-dark: #062117;
+  --rail-light: #5c3422;
+  --rail-dark: #22110b;
+  --rail-border: rgba(242, 198, 108, 0.58);
+  --gold: #e6b84c;
+  --gold-bright: #ffe6a3;
+  --gold-dim: rgba(230, 184, 76, 0.42);
+  --card-back-1: #4a0e1d;
+  --card-back-2: #19050a;
+  --card-back-stripe: rgba(230, 184, 76, 0.22);
+  --card-back-icon: '♠';
+  --panel-bg: rgba(16, 11, 16, 0.91);
+  --panel-border: rgba(242, 198, 108, 0.22);
+  --text-muted: #b8a9b2;
+}
+
+/* Skin 1: 蛋仔派对 (Eggy Party Toy-Capsule Lounge) */
 body.skin-eggy {
   --bg-deep: #13122b;
   --bg-radial: #2a2459;
@@ -2178,4 +2201,147 @@ body.skin-eggy .table-felt-texture {
 @keyframes moodPop {
   0%, 100% { transform: translateY(0) scale(0.95); }
   50% { transform: translateY(-5px) scale(1.16); }
+}
+
+/* ========== REALISTIC 3D HUMAN UPPER-BODY PORTRAIT FRAMING & MOTION ========== */
+.eggy-picker-grid.grid-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.eggy-pick-btn.pick-human {
+  padding: 6px 6px 8px;
+}
+
+.eggy-pick-btn.pick-human .eggy-3d-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, rgba(230, 184, 76, 0.16), rgba(10, 8, 14, 0.65));
+}
+
+.eggy-pick-btn small {
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.seat-avatar.is-human-3d {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: radial-gradient(circle at 50% 30%, rgba(230, 184, 76, 0.22), #120c12);
+}
+
+.seat-avatar.is-human-3d .eggy-3d-wrap {
+  width: 44px !important;
+  height: 54px !important;
+  transform: translateY(3px);
+}
+
+.seat-avatar.is-human-3d .eggy-3d-img {
+  object-fit: cover;
+  object-position: center top;
+  filter: none;
+}
+
+.eggy-avatar-picker .avatar-opt.opt-human {
+  width: 46px;
+  height: 54px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 30%, rgba(230, 184, 76, 0.16), #120c12);
+}
+
+.eggy-avatar-picker .avatar-opt.opt-human .eggy-3d-img {
+  object-fit: cover;
+  object-position: center top;
+  filter: none;
+}
+
+/* Seated 3D Realistic Upper-Body Character (Natural Cinematic Motion, NOT Cartoony!) */
+.seat-eggy-stage.stage-human {
+  margin-bottom: -10px;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.eggy-mascot.mascot-human {
+  animation: humanBreathe 4.2s ease-in-out infinite;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.68));
+}
+
+.eggy-mascot.mascot-human .eggy-3d-img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.seat.active-turn .eggy-mascot.mascot-human {
+  animation: humanFocusLean 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255, 214, 118, 0.72)) drop-shadow(0 12px 22px rgba(0, 0, 0, 0.7));
+}
+
+.eggy-mascot.mascot-human.act-raise {
+  animation: humanPowerPose 0.75s cubic-bezier(0.22, 1.15, 0.36, 1) 1, humanBreathe 4.2s ease-in-out 0.8s infinite;
+  filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.75)) drop-shadow(0 12px 22px rgba(0, 0, 0, 0.7));
+}
+
+.eggy-mascot.mascot-human.act-allin {
+  animation: humanAllInAura 0.9s cubic-bezier(0.22, 1.15, 0.36, 1) 1, humanFocusLean 1.8s ease-in-out 0.95s infinite;
+  filter: drop-shadow(0 0 26px rgba(239, 68, 68, 0.85)) drop-shadow(0 0 14px rgba(255, 214, 118, 0.85));
+}
+
+.eggy-mascot.mascot-human.act-call, .eggy-mascot.mascot-human.act-check {
+  animation: humanSubtleNod 0.55s ease-in-out 1, humanBreathe 4.2s ease-in-out 0.6s infinite;
+}
+
+.seat.winner-seat .eggy-mascot.mascot-human {
+  animation: humanWinGlow 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 26px rgba(255, 216, 117, 0.9)) drop-shadow(0 0 14px rgba(52, 211, 153, 0.75));
+}
+
+.seat.folded .eggy-mascot.mascot-human {
+  animation: none;
+  transform: translateY(6px) scale(0.94);
+  filter: brightness(0.52) saturate(0.48) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+}
+
+@keyframes humanBreathe {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-2.5px) scale(1.006, 1.016); }
+}
+
+@keyframes humanFocusLean {
+  0%, 100% { transform: translateY(-3px) scale(1.045); }
+  50% { transform: translateY(-7px) scale(1.065); }
+}
+
+@keyframes humanPowerPose {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-10px) scale(1.09); }
+  100% { transform: translateY(-2px) scale(1.03); }
+}
+
+@keyframes humanAllInAura {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-14px) scale(1.13); }
+  70% { transform: translateY(-4px) scale(1.06); }
+  100% { transform: translateY(-4px) scale(1.05); }
+}
+
+@keyframes humanSubtleNod {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(3px) scale(1.02); }
+}
+
+@keyframes humanWinGlow {
+  0%, 100% { transform: translateY(-4px) scale(1.06); }
+  50% { transform: translateY(-10px) scale(1.09); }
+}
+
+@media (max-width: 900px) {
+  .eggy-picker-grid.grid-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
