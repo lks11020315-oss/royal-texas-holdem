@@ -1,0 +1,30 @@
+{
+  "name": "royal-texas-holdem",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-26",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/ws", "/health"]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "POKER_ROOMS",
+        "class_name": "PokerRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PokerRoom"]
+    }
+  ]
+}
