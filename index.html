@@ -3,18 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>皇家德州扑克 · Royal Texas Hold'em</title>
+  <title>暗夜牌桌 · 皇家德州扑克</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <div class="app-shell">
+<body class="skin-tavern view-home">
+  <!-- Ambient Floating Dust / Candlelight Motes -->
+  <div id="ambient-motes" class="ambient-motes" aria-hidden="true"></div>
+
+  <!-- ========== HOME / MODE SELECTION LOBBY SCREEN ========== -->
+  <section id="home-screen" class="home-screen">
+    <div class="home-spotlight"></div>
+    <div class="home-vignette"></div>
+
+    <div class="home-container">
+      <div class="home-hero">
+        <div class="home-emblem">
+          <span class="emblem-suit">♠</span>
+          <span class="emblem-ring"></span>
+        </div>
+        <div class="home-eyebrow">FIRST-PERSON IMMERSIVE POKER</div>
+        <h1 class="home-title">暗夜酒馆 · 德州扑克</h1>
+        <p class="home-subtitle">第一视角落座牌桌，直面摇曳烛火与心理博弈 —— 选择与电脑 AI 磨练牌技，或开设私密房间邀好友异地开战。</p>
+      </div>
+
+      <!-- Mode Selection Cards -->
+      <div class="mode-cards">
+        <div class="mode-card mode-card-ai">
+          <div class="mode-card-glow"></div>
+          <div class="mode-card-icon">🤖</div>
+          <div class="mode-card-badge">单人沉浸 · 含 GTO 顶尖顾问</div>
+          <h2>与电脑 AI 对战</h2>
+          <p>与 1–5 位性格迥异的酒馆牌手同桌博弈，随时开启顶尖 GTO 胜率与策略提示磨练牌技。</p>
+
+          <div class="home-quick-opts">
+            <label>
+              <span>人数</span>
+              <select id="home-ai-players">
+                <option value="2">2人单挑</option>
+                <option value="4">4人桌</option>
+                <option value="6" selected>6人满员桌</option>
+              </select>
+            </label>
+            <label>
+              <span>筹码</span>
+              <select id="home-ai-chips">
+                <option value="1000">1,000</option>
+                <option value="2000" selected>2,000</option>
+                <option value="5000">5,000</option>
+              </select>
+            </label>
+            <label>
+              <span>盲注</span>
+              <select id="home-ai-blinds">
+                <option value="5">5 / 10</option>
+                <option value="10" selected>10 / 20</option>
+                <option value="25">25 / 50</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="btn-home-vs-ai" class="btn btn-gold mode-cta">🃏 落座开打（单人 VS 电脑）</button>
+        </div>
+
+        <div class="mode-card mode-card-online">
+          <div class="mode-card-glow"></div>
+          <div class="mode-card-icon">🌐</div>
+          <div class="mode-card-badge">异地真人联机 · 服务端防作弊</div>
+          <h2>线上好友开房间</h2>
+          <p>创建专属 6 位房间号发给微信好友，支持真人与 AI 混排、头顶聊天气泡与断线重连。</p>
+
+          <div class="home-online-quick">
+            <input id="home-quick-code" type="text" maxlength="6" placeholder="已有房间号？直接输入 6 位码" />
+          </div>
+
+          <div class="mode-cta-row">
+            <button id="btn-home-create-room" class="btn btn-primary mode-cta">🏠 自己开房间</button>
+            <button id="btn-home-join-room" class="btn btn-ghost mode-cta-sub">🚪 加入房间</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liar's Bar Style Theme / Skin Picker -->
+      <div class="home-skins-section">
+        <div class="home-skins-header">
+          <span class="skins-title">🎨 选择牌桌与酒馆皮肤（游戏内也可随时切换）</span>
+          <span id="home-skin-desc" class="skins-active-desc"></span>
+        </div>
+        <div id="home-skin-grid" class="skin-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN FIRST-PERSON GAME SHELL ========== -->
+  <div id="game-shell" class="app-shell hidden">
     <!-- Top Navigation Bar -->
     <header class="top-bar">
       <div class="brand">
+        <button id="btn-back-home" class="icon-btn home-back-btn" title="返回模式选择大厅">🏠 大厅</button>
         <span class="brand-icon">♠</span>
         <div class="brand-text">
-          <h1>皇家德州扑克</h1>
-          <span class="brand-sub">ROYAL TEXAS HOLD'EM</span>
+          <h1 id="brand-title">暗夜酒馆 · 德州扑克</h1>
+          <span id="brand-sub" class="brand-sub">LIAR'S TAVERN</span>
         </div>
       </div>
 
@@ -33,7 +122,8 @@
       </div>
 
       <div class="top-actions">
-        <button id="btn-online" class="icon-btn online-btn" title="和异地好友线上联机对战">🌐 线上联机</button>
+        <button id="btn-skin" class="icon-btn skin-btn" title="切换牌桌皮肤">🎨 皮肤</button>
+        <button id="btn-online" class="icon-btn online-btn" title="线上联机房间">🌐 线上联机</button>
         <button id="btn-chat" class="icon-btn hidden" title="牌桌实时聊天">💬 聊天</button>
         <button id="btn-advisor" class="icon-btn advisor-toggle active" title="开启/隐藏顶尖AI策略提示 (H)">🧠 AI提示</button>
         <button id="btn-peek" class="icon-btn" title="单机明牌练习模式">👁️ 暗牌</button>
@@ -45,8 +135,12 @@
       </div>
     </header>
 
-    <!-- Main Poker Arena -->
-    <main class="arena">
+    <!-- Main First-Person Perspective Arena -->
+    <main id="fp-arena" class="arena">
+      <!-- Overhead Tavern Pendant Light Cone -->
+      <div class="tavern-lamp-beam" aria-hidden="true"></div>
+      <div class="tavern-vignette" aria-hidden="true"></div>
+
       <!-- Top-Tier GTO AI Strategy Advisor Sidebar -->
       <aside id="advisor-panel" class="advisor-panel">
         <div class="advisor-header">
@@ -61,40 +155,45 @@
         </div>
       </aside>
 
-      <div class="table-wrapper">
-        <div id="poker-table" class="poker-table">
-          <div class="table-rail"></div>
-          <div class="table-felt">
-            <div class="table-inner-line"></div>
-            <div class="table-watermark">
-              <span>ROYAL HOLD'EM</span>
-              <small>TEXAS NO-LIMIT POKER</small>
-            </div>
-
-            <!-- Pot & Community Cards -->
-            <div class="table-center">
-              <div class="pot-cluster">
-                <div id="pot-badge" class="pot-badge">
-                  <span class="chip-dot"></span>
-                  <span class="pot-label">总底池</span>
-                  <strong id="pot-amount">0</strong>
-                </div>
-                <div id="side-pots" class="side-pots"></div>
+      <!-- First-Person 3D Camera Stage -->
+      <div id="fp-stage" class="fp-stage">
+        <div id="poker-table" class="poker-table-3d">
+          <!-- Tilted 3D Table Surface -->
+          <div class="table-plane">
+            <div class="table-rail"></div>
+            <div class="table-felt">
+              <div class="table-felt-texture"></div>
+              <div class="table-inner-line"></div>
+              <div class="table-watermark">
+                <span id="wm-main">LIAR'S TAVERN</span>
+                <small id="wm-sub">NO-LIMIT HOLD'EM · EST. 1924</small>
               </div>
-
-              <div id="community-cards" class="community-cards">
-                <div class="card-slot"></div>
-                <div class="card-slot"></div>
-                <div class="card-slot"></div>
-                <div class="card-slot"></div>
-                <div class="card-slot"></div>
-              </div>
-
-              <div id="banner-area" class="banner-area hidden"></div>
             </div>
           </div>
 
-          <!-- Dynamic Seats Container -->
+          <!-- Upright Table Center Overlay (Pot, Community Cards, Banner) -->
+          <div class="table-center">
+            <div class="pot-cluster">
+              <div id="pot-badge" class="pot-badge">
+                <span class="chip-dot"></span>
+                <span class="pot-label">总底池</span>
+                <strong id="pot-amount">0</strong>
+              </div>
+              <div id="side-pots" class="side-pots"></div>
+            </div>
+
+            <div id="community-cards" class="community-cards">
+              <div class="card-slot"></div>
+              <div class="card-slot"></div>
+              <div class="card-slot"></div>
+              <div class="card-slot"></div>
+              <div class="card-slot"></div>
+            </div>
+
+            <div id="banner-area" class="banner-area hidden"></div>
+          </div>
+
+          <!-- Opponents Seated Across the Table + Your First-Person Handheld Cards -->
           <div id="seats-layer" class="seats-layer"></div>
 
           <!-- GPU Visual Effects Layer (Flying Chips, Sparkles, Toasts, Chat Bubbles) -->
@@ -136,7 +235,7 @@
     <footer class="control-dock">
       <div class="human-status">
         <div class="hand-eval-box">
-          <span class="eval-label">当前牌力</span>
+          <span class="eval-label">手牌牌力</span>
           <strong id="human-hand-eval">等待发牌</strong>
         </div>
         <div class="shortcut-hint">快捷键: F弃牌 · C过/跟 · R加注 · A全下 · H提示 · Space下一局</div>
@@ -144,6 +243,19 @@
 
       <div id="action-controls" class="action-controls"></div>
     </footer>
+  </div>
+
+  <!-- Skin Switcher Modal (In-Game) -->
+  <div id="modal-skins" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2>🎨 切换酒馆与牌桌皮肤</h2>
+        <button class="close-x" data-close="modal-skins">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-skin-grid" class="skin-grid skin-grid-modal"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Online Multiplayer Lobby Modal -->
@@ -154,7 +266,6 @@
         <button class="close-x" data-close="modal-online">✕</button>
       </div>
       <div class="modal-body online-body">
-        <!-- View 1: Create or Join -->
         <div id="online-connect-view">
           <div class="online-profile-bar">
             <div class="profile-input-group">
@@ -162,21 +273,20 @@
               <input id="online-name" type="text" maxlength="12" placeholder="输入昵称" value="赌神小明" />
             </div>
             <div class="profile-avatar-group">
-              <label>头像</label>
+              <label>酒馆角色头像</label>
               <div id="avatar-picker" class="avatar-picker">
-                <button type="button" class="avatar-opt active" data-av="😎">😎</button>
+                <button type="button" class="avatar-opt active" data-av="🐺">🐺</button>
                 <button type="button" class="avatar-opt" data-av="🦊">🦊</button>
-                <button type="button" class="avatar-opt" data-av="🐯">🐯</button>
+                <button type="button" class="avatar-opt" data-av="🐂">🐂</button>
                 <button type="button" class="avatar-opt" data-av="🦁">🦁</button>
                 <button type="button" class="avatar-opt" data-av="🐼">🐼</button>
                 <button type="button" class="avatar-opt" data-av="🎩">🎩</button>
                 <button type="button" class="avatar-opt" data-av="👑">👑</button>
-                <button type="button" class="avatar-opt" data-av="🐉">🐉</button>
+                <button type="button" class="avatar-opt" data-av="😎">😎</button>
               </div>
             </div>
           </div>
 
-          <!-- Transport Mode Tabs -->
           <div class="mode-tabs">
             <button type="button" id="tab-ws" class="mode-tab active">
               <strong>🖥️ 在线服务器联机（推荐）</strong>
@@ -190,7 +300,7 @@
 
           <div id="ws-server-row" class="server-url-row">
             <label for="online-server-url">联机服务器地址</label>
-            <input id="online-server-url" type="text" placeholder="例如 https://你的域名.onrender.com 或 ws://localhost:8765" />
+            <input id="online-server-url" type="text" placeholder="例如 https://royal-texas-holdem.onrender.com" />
           </div>
 
           <div class="online-split">
@@ -240,7 +350,6 @@
           <div id="online-status-msg" class="online-status-msg"></div>
         </div>
 
-        <!-- View 2: Inside Room Lobby -->
         <div id="online-room-view" class="hidden">
           <div class="room-hero">
             <div>
@@ -265,7 +374,7 @@
           <div id="lobby-roster" class="lobby-roster"></div>
 
           <div class="lobby-footer">
-            <button id="btn-leave-room" class="btn btn-fold">🚪 退出联机（回单机）</button>
+            <button id="btn-leave-room" class="btn btn-fold">🚪 退出联机（回大厅）</button>
             <div class="lobby-footer-right">
               <button id="btn-back-table" class="btn btn-ghost hidden">返回牌桌</button>
               <button id="btn-start-online" class="btn btn-primary">🚀 开始牌局</button>
@@ -362,6 +471,7 @@
       <div class="gameover-actions">
         <button id="btn-rebuy" class="btn btn-gold hidden">补充筹码继续</button>
         <button id="btn-restart-all" class="btn btn-primary">开启新牌局</button>
+        <button id="btn-gameover-home" class="btn btn-ghost">返回大厅</button>
       </div>
     </div>
   </div>

@@ -1,3 +1,94 @@
+// === js/skins.js ===
+(function (root) {
+  'use strict';
+
+  const SKINS = [
+    {
+      id: 'tavern',
+      name: '暗夜酒馆',
+      en: "LIAR'S TAVERN",
+      tag: '骗子酒馆风',
+      desc: '摇曳烛火、斑驳橡木圆桌与复古塔罗牌背，沉浸式暗黑酒馆对赌氛围',
+      previewGradient: 'linear-gradient(135deg, #2d1810 0%, #5c2a18 45%, #1a0f0a 100%)',
+      accent: '#f59e0b',
+      watermarkMain: "LIAR'S TAVERN",
+      watermarkSub: 'NO-LIMIT HOLD\'EM · EST. 1924',
+      aiCast: [
+        { name: '疤面孤狼', title: '冷血紧凶', avatar: '🐺' },
+        { name: '红桃狐狸', title: '魅影诈唬', avatar: '🦊' },
+        { name: '独眼蛮牛', title: '铁壁磐石', avatar: '🐂' },
+        { name: '酒馆柴犬', title: '头铁跟注', avatar: '🐕' },
+        { name: '礼帽渡鸦', title: '算牌老千', avatar: '🐦‍⬛' },
+      ],
+    },
+    {
+      id: 'noir',
+      name: '午夜赌场',
+      en: 'MONTE CARLO NOIR',
+      tag: '经典豪赌',
+      desc: '祖母绿丝绒桌布、胡桃木描金护栏与顶灯聚光，还原摩纳哥贵宾厅',
+      previewGradient: 'linear-gradient(135deg, #0d4a2d 0%, #197448 50%, #071e14 100%)',
+      accent: '#e6b84c',
+      watermarkMain: "ROYAL HOLD'EM",
+      watermarkSub: 'MONTE CARLO VIP LOUNGE',
+      aiCast: [
+        { name: '林远', title: '紧凶鲨鱼', avatar: '🦈' },
+        { name: '苏晴', title: '松凶猎手', avatar: '🦊' },
+        { name: '老陈', title: '稳健磐石', avatar: '🗿' },
+        { name: '阿杰', title: '跟注达人', avatar: '🐼' },
+        { name: '维克多', title: '职业牌手', avatar: '🎩' },
+      ],
+    },
+    {
+      id: 'crimson',
+      name: '绯红密室',
+      en: 'CRIMSON SYNDICATE',
+      tag: '教父暗室',
+      desc: '深绯红天鹅绒桌面与黑金纹饰，浓烈雪茄暗室与高额生死局张力',
+      previewGradient: 'linear-gradient(135deg, #5e111d 0%, #8e1b2c 48%, #21070b 100%)',
+      accent: '#fb7185',
+      watermarkMain: 'CRIMSON CLUB',
+      watermarkSub: 'HIGH STAKES UNDERGROUND',
+      aiCast: [
+        { name: '黑手党教父', title: '铁腕控场', avatar: '🦁' },
+        { name: '绯红玫瑰', title: '致命诱惑', avatar: '🌹' },
+        { name: '雪茄屠夫', title: '疯狂施压', avatar: '🐗' },
+        { name: '白手套', title: '冷静收割', avatar: '🎭' },
+        { name: '红心皇后', title: '心理大师', avatar: '👑' },
+      ],
+    },
+    {
+      id: 'cyber',
+      name: '霓虹夜城',
+      en: 'NEON TOKYO 2099',
+      tag: '赛博朋克',
+      desc: '黑曜石科技桌台、赛博青紫流光灯带与全息芯片卡背，未来地下牌局',
+      previewGradient: 'linear-gradient(135deg, #121536 0%, #2a1859 50%, #091b2e 100%)',
+      accent: '#38bdf8',
+      watermarkMain: 'CYBER HOLD\'EM',
+      watermarkSub: 'NIGHT CITY PROTOCOL // 2099',
+      aiCast: [
+        { name: '零号黑客', title: '算法鲨鱼', avatar: '🤖' },
+        { name: '霓虹魅猫', title: '高频激进', avatar: '🐱' },
+        { name: '重装义体', title: '钢板防守', avatar: '🦾' },
+        { name: '数据幽灵', title: '极限诈唬', avatar: '👾' },
+        { name: '赛博财阀', title: '深筹压制', avatar: '🕶️' },
+      ],
+    },
+  ];
+
+  function getSkin(id) {
+    return SKINS.find(function (s) { return s.id === id; }) || SKINS[0];
+  }
+
+  root.Holdem = root.Holdem || {};
+  root.Holdem.Skins = {
+    LIST: SKINS,
+    get: getSkin,
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
 // === js/evaluator.js ===
 (function (root) {
   'use strict';
@@ -2960,43 +3051,44 @@
 (function () {
   'use strict';
 
+  const Skins = window.Holdem.Skins;
   const Evaluator = window.Holdem.Evaluator;
   const Engine = window.Holdem.Engine;
   const Advisor = window.Holdem.Advisor;
   const Sound = window.Holdem.Sound;
   const MultiplayerClient = window.Holdem.MultiplayerClient;
 
-  // Seat coordinates (% of poker-table box) and bet pill coordinates (% inside felt)
+  // First-person semicircle seat layouts (opponents across the far arc facing YOU; seat 0 is YOUR foreground hands!)
   const SEAT_LAYOUTS = {
     2: [
-      { x: 50, y: 106, bx: 50, by: 70 },
-      { x: 50, y: -8, bx: 50, by: 23 },
+      { x: 50, y: 95, bx: 50, by: 71, far: false },
+      { x: 50, y: 9, bx: 50, by: 28, far: true },
     ],
     3: [
-      { x: 50, y: 106, bx: 50, by: 70 },
-      { x: 16, y: 8, bx: 28, by: 28 },
-      { x: 84, y: 8, bx: 72, by: 28 },
+      { x: 50, y: 95, bx: 50, by: 71, far: false },
+      { x: 20, y: 16, bx: 31, by: 34, far: true },
+      { x: 80, y: 16, bx: 69, by: 34, far: true },
     ],
     4: [
-      { x: 50, y: 106, bx: 50, by: 70 },
-      { x: -3, y: 50, bx: 17, by: 50 },
-      { x: 50, y: -8, bx: 50, by: 23 },
-      { x: 103, y: 50, bx: 83, by: 50 },
+      { x: 50, y: 95, bx: 50, by: 71, far: false },
+      { x: 6, y: 46, bx: 23, by: 52, far: false },
+      { x: 50, y: 9, bx: 50, by: 28, far: true },
+      { x: 94, y: 46, bx: 77, by: 52, far: false },
     ],
     5: [
-      { x: 50, y: 106, bx: 50, by: 70 },
-      { x: -2, y: 66, bx: 18, by: 62 },
-      { x: 20, y: 2, bx: 30, by: 25 },
-      { x: 80, y: 2, bx: 70, by: 25 },
-      { x: 102, y: 66, bx: 82, by: 62 },
+      { x: 50, y: 95, bx: 50, by: 71, far: false },
+      { x: 5, y: 56, bx: 22, by: 59, far: false },
+      { x: 22, y: 13, bx: 33, by: 31, far: true },
+      { x: 78, y: 13, bx: 67, by: 31, far: true },
+      { x: 95, y: 56, bx: 78, by: 59, far: false },
     ],
     6: [
-      { x: 50, y: 106, bx: 50, by: 70 },
-      { x: -2, y: 74, bx: 18, by: 66 },
-      { x: 8, y: 12, bx: 24, by: 29 },
-      { x: 50, y: -8, bx: 50, by: 23 },
-      { x: 92, y: 12, bx: 76, by: 29 },
-      { x: 102, y: 74, bx: 82, by: 66 },
+      { x: 50, y: 95, bx: 50, by: 71, far: false },
+      { x: 4, y: 60, bx: 21, by: 61, far: false },
+      { x: 14, y: 19, bx: 28, by: 35, far: true },
+      { x: 50, y: 7, bx: 50, by: 27, far: true },
+      { x: 86, y: 19, bx: 72, by: 35, far: true },
+      { x: 96, y: 60, bx: 79, by: 61, far: false },
     ],
   };
 
@@ -3014,11 +3106,13 @@
   ];
 
   // App State
+  let currentView = 'home'; // 'home' | 'game'
+  let currentSkinId = loadSavedSkin();
   let engine = null;
-  let onlineState = null; // non-null when inside a multiplayer room
+  let onlineState = null;
   let mpClient = null;
-  let selectedTransport = 'ws'; // 'ws' | 'p2p'
-  let selectedAvatar = '😎';
+  let selectedTransport = 'ws';
+  let selectedAvatar = '🐺';
   let chatMessages = [];
 
   let aiTimer = null;
@@ -3035,7 +3129,14 @@
   let cachedAdvice = null;
 
   // DOM References
+  const elHomeScreen = document.getElementById('home-screen');
+  const elGameShell = document.getElementById('game-shell');
+  const elFpStage = document.getElementById('fp-stage');
   const elPokerTable = document.getElementById('poker-table');
+  const elBrandTitle = document.getElementById('brand-title');
+  const elBrandSub = document.getElementById('brand-sub');
+  const elWmMain = document.getElementById('wm-main');
+  const elWmSub = document.getElementById('wm-sub');
   const elMetaHand = document.getElementById('meta-hand');
   const elMetaBlinds = document.getElementById('meta-blinds');
   const elMetaStage = document.getElementById('meta-stage');
@@ -3062,6 +3163,14 @@
   const elBtnSettings = document.getElementById('btn-settings');
   const elBtnNewGame = document.getElementById('btn-new-game');
 
+  function loadSavedSkin() {
+    try {
+      const saved = localStorage.getItem('holdem_skin');
+      if (saved && Skins.get(saved)) return saved;
+    } catch (e) {}
+    return 'tavern';
+  }
+
   function isOnline() {
     return onlineState !== null;
   }
@@ -3075,11 +3184,133 @@
     return Number(n || 0).toLocaleString('en-US');
   }
 
-  // Unified snapshot adapter so Single-Player & Online Multiplayer share 100% of rendering & FX!
-  function getViewState() {
-    if (onlineState) {
-      return onlineState;
+  // ===== Ambient Tavern Dust Motes =====
+  function initAmbientMotes() {
+    const container = document.getElementById('ambient-motes');
+    if (!container) return;
+    container.innerHTML = '';
+    for (let i = 0; i < 24; i++) {
+      const m = document.createElement('div');
+      m.className = 'mote';
+      const size = 2 + Math.random() * 3.5;
+      m.style.width = size + 'px';
+      m.style.height = size + 'px';
+      m.style.left = (Math.random() * 100) + '%';
+      m.style.top = (20 + Math.random() * 80) + '%';
+      m.style.animationDuration = (7 + Math.random() * 10) + 's';
+      m.style.animationDelay = (-Math.random() * 14) + 's';
+      container.appendChild(m);
     }
+  }
+
+  // ===== Subtle First-Person Head Parallax =====
+  function initFirstPersonParallax() {
+    const arena = document.getElementById('fp-arena');
+    if (!arena || !elFpStage) return;
+    arena.addEventListener('mousemove', function (e) {
+      if (currentView !== 'game') return;
+      const rect = arena.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1..1
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      elFpStage.style.setProperty('--cam-ry', (nx * 2.2).toFixed(2) + 'deg');
+      elFpStage.style.setProperty('--cam-rx', (-ny * 1.6).toFixed(2) + 'deg');
+    });
+    arena.addEventListener('mouseleave', function () {
+      elFpStage.style.setProperty('--cam-ry', '0deg');
+      elFpStage.style.setProperty('--cam-rx', '0deg');
+    });
+  }
+
+  // ===== Skin System (Liar's Bar Tavern / Noir / Crimson / Cyber) =====
+  function applySkinToLocalAI(skin) {
+    if (!engine || !skin || !skin.aiCast) return;
+    for (let i = 1; i < engine.players.length; i++) {
+      const cast = skin.aiCast[(i - 1) % skin.aiCast.length];
+      engine.players[i].name = cast.name;
+      engine.players[i].title = cast.title;
+      engine.players[i].avatar = cast.avatar;
+    }
+  }
+
+  function applySkin(skinId) {
+    const skin = Skins.get(skinId);
+    currentSkinId = skin.id;
+    try { localStorage.setItem('holdem_skin', skin.id); } catch (e) {}
+
+    Skins.LIST.forEach(function (s) {
+      document.body.classList.remove('skin-' + s.id);
+    });
+    document.body.classList.add('skin-' + skin.id);
+
+    elBrandTitle.textContent = skin.name + ' · 德州扑克';
+    elBrandSub.textContent = skin.en;
+    elWmMain.textContent = skin.watermarkMain;
+    elWmSub.textContent = skin.watermarkSub;
+
+    const homeDesc = document.getElementById('home-skin-desc');
+    if (homeDesc) homeDesc.textContent = skin.name + '：' + skin.desc;
+
+    applySkinToLocalAI(skin);
+    renderSkinCards('home-skin-grid');
+    renderSkinCards('modal-skin-grid');
+    if (currentView === 'game' && (engine || onlineState)) {
+      render();
+    }
+  }
+
+  function renderSkinCards(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    Skins.LIST.forEach(function (skin) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'skin-card' + (skin.id === currentSkinId ? ' active' : '');
+      btn.innerHTML =
+        '<div class="skin-swatch" style="background:' + skin.previewGradient + ';">' +
+          '<span>' + skin.en + '</span>' +
+          '<span>' + skin.aiCast[0].avatar + skin.aiCast[1].avatar + '</span>' +
+        '</div>' +
+        '<div class="skin-card-name">' +
+          '<span>' + skin.name + '</span>' +
+          '<span class="skin-card-tag">' + skin.tag + '</span>' +
+        '</div>' +
+        '<div class="skin-card-desc">' + skin.desc + '</div>';
+      btn.onclick = function () {
+        applySkin(skin.id);
+        Sound.playCard();
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  // ===== View Switching (Home Lobby <-> First-Person Game Table) =====
+  function showHomeView() {
+    clearTimers();
+    if (mpClient && mpClient.isActive()) {
+      mpClient.disconnect();
+    }
+    onlineState = null;
+    chatMessages = [];
+    currentView = 'home';
+    document.body.classList.add('view-home');
+    elHomeScreen.classList.remove('hidden');
+    elGameShell.classList.add('hidden');
+    document.getElementById('modal-gameover').classList.add('hidden');
+    document.getElementById('modal-online').classList.add('hidden');
+    elChatDrawer.classList.add('hidden');
+  }
+
+  function showGameView() {
+    currentView = 'game';
+    document.body.classList.remove('view-home');
+    elHomeScreen.classList.add('hidden');
+    elGameShell.classList.remove('hidden');
+  }
+
+  // ===== Unified State Snapshot Adapter =====
+  function getViewState() {
+    if (onlineState) return onlineState;
     const isShowdown = engine.stage === 'showdown';
     return {
       isOnline: false,
@@ -3123,7 +3354,7 @@
   function getVisualLayout(visualIndex, totalSeats) {
     const clamped = Math.max(2, Math.min(6, totalSeats || 6));
     const layout = SEAT_LAYOUTS[clamped] || SEAT_LAYOUTS[6];
-    return layout[visualIndex] || { x: 50, y: 50, bx: 50, by: 50 };
+    return layout[visualIndex] || { x: 50, y: 50, bx: 50, by: 50, far: false };
   }
 
   // ===== Visual FX Helpers =====
@@ -3182,13 +3413,14 @@
   }
 
   function spawnChatBubble(seatIndex, text) {
+    if (currentView !== 'game') return;
     const view = getViewState();
     const vIdx = toVisualIndex(seatIndex, view);
     const pos = getVisualLayout(vIdx, view.players.length);
     const bubble = document.createElement('div');
     bubble.className = 'fx-chat-bubble';
     bubble.style.left = pos.x + '%';
-    bubble.style.top = Math.max(8, pos.y - 12) + '%';
+    bubble.style.top = Math.max(8, pos.y - 10) + '%';
     bubble.textContent = text;
     elFxLayer.appendChild(bubble);
     setTimeout(function () { if (bubble.parentNode) bubble.parentNode.removeChild(bubble); }, 3500);
@@ -3199,20 +3431,16 @@
     void elPokerTable.offsetWidth;
     elPokerTable.classList.add('allin-flash');
     const pos = getVisualLayout(toVisualIndex(seatIndex, view), view.players.length);
-    spawnChipFlight(pos.x, pos.y, 50, 36, 7, 'chip-red');
+    spawnChipFlight(pos.x, pos.y, 50, 38, 7, 'chip-red');
     spawnToast(pos.x, pos.y - 6, '🔥 ALL-IN!', true);
   }
 
   function triggerBetChipFX(seatIndex, actionType, view) {
     const v = view || getViewState();
     const pos = getVisualLayout(toVisualIndex(seatIndex, v), v.players.length);
-    if (actionType === 'allin') {
-      triggerAllInFlash(seatIndex, v);
-    } else if (actionType === 'raise') {
-      spawnChipFlight(pos.x, pos.y, pos.bx, pos.by, 4, '');
-    } else if (actionType === 'call' || actionType === 'blind') {
-      spawnChipFlight(pos.x, pos.y, pos.bx, pos.by, 2, 'chip-blue');
-    }
+    if (actionType === 'allin') triggerAllInFlash(seatIndex, v);
+    else if (actionType === 'raise') spawnChipFlight(pos.x, pos.y, pos.bx, pos.by, 4, '');
+    else if (actionType === 'call' || actionType === 'blind') spawnChipFlight(pos.x, pos.y, pos.bx, pos.by, 2, 'chip-blue');
   }
 
   function triggerWinCelebration(view) {
@@ -3220,7 +3448,7 @@
     v.players.forEach(function (p, idx) {
       if (p.wonAmount > 0) {
         const pos = getVisualLayout(toVisualIndex(idx, v), v.players.length);
-        spawnChipFlight(50, 36, pos.x, pos.y, 7, '');
+        spawnChipFlight(50, 38, pos.x, pos.y, 7, '');
         setTimeout(function () {
           spawnSparkles(pos.x, pos.y, 18);
           spawnToast(pos.x, pos.y - 8, '+' + formatNum(p.wonAmount), false);
@@ -3305,28 +3533,24 @@
     const me = myIdx >= 0 ? view.players[myIdx] : null;
 
     if (view.stage === 'idle' || !me) {
-      elAdvisorBody.innerHTML = '<div class="advisor-idle">等待牌局开始后，AI 顾问将实时计算你的真实胜率与 GTO 最优策略。</div>';
+      elAdvisorBody.innerHTML = '<div class="advisor-idle">等待发牌后，AI 顾问将实时计算你的真实胜率与 GTO 最优策略。</div>';
       return;
     }
-
     if (me.folded) {
       elAdvisorBody.innerHTML = '<div class="advisor-idle">本局你已弃牌，正在观察对手走势…</div>';
       return;
     }
-
     if (view.stage === 'showdown') {
       const msg = me.wonAmount > 0
         ? '本局获胜 +' + formatNum(me.wonAmount) + '！准备迎接下一局。'
-        : '本局已结算，可悬停对手手牌复盘牌型，开启下一局继续战斗。';
+        : '本局已结算，可悬停对手手牌复盘牌型，按 Space 开启下一局。';
       elAdvisorBody.innerHTML = '<div class="advisor-idle">' + msg + '</div>';
       return;
     }
-
     if (view.runoutMode) {
       elAdvisorBody.innerHTML = '<div class="advisor-idle">🔥 已进入全下对决阶段，等待公共牌全部发出。</div>';
       return;
     }
-
     if (view.activeIndex !== myIdx) {
       const activeP = view.players[view.activeIndex];
       elAdvisorBody.innerHTML =
@@ -3341,7 +3565,6 @@
       view.pot + '|' + view.currentBet + '|' + me.roundBet + '|' + view.raisesThisRound;
 
     if (cachedAdviceKey !== turnKey || !cachedAdvice) {
-      // Build engine-like adapter for Advisor.getAdvice
       const adapter = {
         players: view.players,
         communityCards: view.communityCards,
@@ -3400,13 +3623,9 @@
       adoptBtn.onclick = function () {
         const cur = getViewState();
         if (cur.activeIndex !== cur.mySeatIndex) return;
-        if (adv.actionType === 'raise') {
-          submitPlayerAction({ type: 'raise', amount: adv.recommendedAmount });
-        } else if (adv.actionType === 'allin') {
-          submitPlayerAction({ type: 'allin' });
-        } else {
-          submitPlayerAction({ type: adv.actionType });
-        }
+        if (adv.actionType === 'raise') submitPlayerAction({ type: 'raise', amount: adv.recommendedAmount });
+        else if (adv.actionType === 'allin') submitPlayerAction({ type: 'allin' });
+        else submitPlayerAction({ type: adv.actionType });
       };
     }
   }
@@ -3429,7 +3648,6 @@
     document.getElementById('lobby-count-label').textContent =
       '已入座玩家 (' + onlineState.players.length + '/' + onlineState.config.maxPlayers + ')';
 
-    // Show actual invite URL and clearly warn if it's a local-only link!
     const inviteInfo = inspectInviteUrl();
     const urlEl = document.getElementById('lobby-invite-url');
     const warnEl = document.getElementById('lobby-link-warning');
@@ -3490,12 +3708,12 @@
     });
   }
 
-  // ===== Main Render =====
+  // ===== Main First-Person Render =====
   function render() {
+    if (currentView !== 'game') return;
     const view = getViewState();
     const online = isOnline();
 
-    // Update top bar buttons based on Online vs Single-Player
     elBtnOnline.classList.toggle('in-room', online);
     elBtnOnline.textContent = online ? '🌐 房间 ' + view.roomCode : '🌐 线上联机';
     elBtnChat.classList.toggle('hidden', !online);
@@ -3507,7 +3725,6 @@
     elMetaBlinds.textContent = view.smallBlind + ' / ' + view.bigBlind;
     elMetaStage.textContent = view.stageLabel;
 
-    // Pot & bump animation
     elPotAmount.textContent = formatNum(view.pot);
     if (view.pot > prevPot && view.pot > 0) {
       elPotBadge.classList.remove('pot-bump');
@@ -3557,7 +3774,7 @@
     }
     prevCommunityCount = view.communityCards.length;
 
-    // Showdown banner
+    // Banner
     if (isShowdown && view.winners && view.winners.length > 0) {
       const parts = view.winners.map(function (w) {
         return w.name + ' 赢得 ' + formatNum(w.amount) + ' (' + w.handDetail + ')';
@@ -3565,13 +3782,13 @@
       elBanner.textContent = '🎉 ' + parts.join(' ｜ ');
       elBanner.classList.remove('hidden');
     } else if (online && !view.inGame) {
-      elBanner.textContent = '🌐 房间 ' + view.roomCode + ' 等待开局中 · 点击顶部「房间」管理座位与邀请好友';
+      elBanner.textContent = '🌐 房间 ' + view.roomCode + ' 等待开局中 · 点击顶部「房间」邀请好友或开局';
       elBanner.classList.remove('hidden');
     } else {
       elBanner.classList.add('hidden');
     }
 
-    // Seats (rotated so current player always sits at visual seat 0 = bottom center!)
+    // First-Person Seats
     const isNewHand = view.handNumber !== prevHandNumber && view.handNumber > 0;
     const inHandCount = view.players.filter(function (p) { return !p.out && !p.folded; }).length;
     elSeats.innerHTML = '';
@@ -3586,6 +3803,7 @@
       const seat = document.createElement('div');
       let classes = 'seat';
       if (isMe) classes += ' human-seat';
+      else if (pos.far) classes += ' depth-far';
       if (p.out) classes += ' eliminated';
       else if (p.folded) classes += ' folded';
       if (isActive) classes += ' active-turn';
@@ -3632,21 +3850,15 @@
       });
       seat.appendChild(cardsDiv);
 
-      // Player Pod
+      // Player Pod + Action Tag
       const pod = document.createElement('div');
       pod.className = 'seat-pod';
 
       const badges = document.createElement('div');
       badges.className = 'seat-badges';
-      if (idx === view.dealerIndex && !p.out) {
-        badges.innerHTML += '<span class="role-chip role-dealer">D</span>';
-      }
-      if (idx === view.sbIndex && view.stage !== 'idle' && !p.out) {
-        badges.innerHTML += '<span class="role-chip role-sb">SB</span>';
-      }
-      if (idx === view.bbIndex && view.stage !== 'idle' && !p.out) {
-        badges.innerHTML += '<span class="role-chip role-bb">BB</span>';
-      }
+      if (idx === view.dealerIndex && !p.out) badges.innerHTML += '<span class="role-chip role-dealer">D</span>';
+      if (idx === view.sbIndex && view.stage !== 'idle' && !p.out) badges.innerHTML += '<span class="role-chip role-sb">SB</span>';
+      if (idx === view.bbIndex && view.stage !== 'idle' && !p.out) badges.innerHTML += '<span class="role-chip role-bb">BB</span>';
       pod.appendChild(badges);
 
       const avatar = document.createElement('div');
@@ -3667,7 +3879,7 @@
         handTagHtml = '<div class="seat-hand-tag" style="color:#94a3b8;">已出局</div>';
       }
 
-      const displayName = isMe && online ? p.name + ' (你)' : p.name;
+      const displayName = isMe ? (online ? p.name + ' (你)' : '你 · 第一视角') : p.name;
       info.innerHTML =
         '<div class="seat-name-row">' +
         '<span class="seat-name">' + displayName + '</span>' +
@@ -3678,24 +3890,32 @@
 
       pod.appendChild(avatar);
       pod.appendChild(info);
-      seat.appendChild(pod);
 
-      // Action / Win / Thinking Tag
+      // Build action tag if present
+      let statusEl = null;
       if (isWinner) {
-        const winTag = document.createElement('div');
-        winTag.className = 'action-tag win';
-        winTag.textContent = '赢得 +' + formatNum(p.wonAmount);
-        seat.appendChild(winTag);
+        statusEl = document.createElement('div');
+        statusEl.className = 'action-tag win';
+        statusEl.textContent = '赢得 +' + formatNum(p.wonAmount);
       } else if (isActive && !isMe) {
-        const thinkTag = document.createElement('div');
-        thinkTag.className = 'action-tag thinking';
-        thinkTag.textContent = '思考中…';
-        seat.appendChild(thinkTag);
+        statusEl = document.createElement('div');
+        statusEl.className = 'action-tag thinking';
+        statusEl.textContent = '思考中…';
       } else if (p.lastAction && !p.out) {
-        const tag = document.createElement('div');
-        tag.className = 'action-tag ' + (p.lastActionType || 'blind');
-        tag.textContent = p.lastAction;
-        seat.appendChild(tag);
+        statusEl = document.createElement('div');
+        statusEl.className = 'action-tag ' + (p.lastActionType || 'blind');
+        statusEl.textContent = p.lastAction;
+      }
+
+      if (isMe) {
+        const selfCol = document.createElement('div');
+        selfCol.className = 'fp-self-col';
+        if (statusEl) selfCol.appendChild(statusEl);
+        selfCol.appendChild(pod);
+        seat.appendChild(selfCol);
+      } else {
+        seat.appendChild(pod);
+        if (statusEl) seat.appendChild(statusEl);
       }
 
       elSeats.appendChild(seat);
@@ -3713,7 +3933,6 @@
     prevHandNumber = view.handNumber;
     prevStage = view.stage;
 
-    // Human Hand Strength Eval
     const me = view.mySeatIndex >= 0 ? view.players[view.mySeatIndex] : null;
     if (me && me.folded) {
       elHumanEval.textContent = '已弃牌';
@@ -4002,7 +4221,7 @@
 
   function scheduleLocalNextStep() {
     clearTimers();
-    if (isOnline() || engine.stage === 'idle' || engine.stage === 'showdown') return;
+    if (currentView !== 'game' || isOnline() || engine.stage === 'idle' || engine.stage === 'showdown') return;
 
     if (engine.runoutMode) {
       const delay = speedMode === 'fast' ? 500 : 950;
@@ -4087,6 +4306,7 @@
     clearTimers();
     onlineState = null;
     engine = new Engine(customConfig);
+    applySkinToLocalAI(Skins.get(currentSkinId));
     prevCommunityCount = 0;
     prevHandNumber = 0;
     prevStage = 'idle';
@@ -4095,6 +4315,7 @@
     cachedAdvice = null;
     elChatDrawer.classList.add('hidden');
     document.getElementById('modal-gameover').classList.add('hidden');
+    showGameView();
     startLocalHand();
   }
 
@@ -4112,7 +4333,9 @@
         onlineState = state;
         clearTimers();
 
-        // Auto-close lobby modal right when game transitions from waiting -> active
+        if (currentView !== 'game') {
+          showGameView();
+        }
         if (!wasInGame && state.inGame) {
           document.getElementById('modal-online').classList.add('hidden');
         }
@@ -4146,32 +4369,21 @@
         chatMessages.push(msg);
         if (chatMessages.length > 60) chatMessages.shift();
         renderChatList();
-        if (msg.seatIndex !== undefined) {
-          spawnChatBubble(msg.seatIndex, msg.text);
-        }
+        if (msg.seatIndex !== undefined) spawnChatBubble(msg.seatIndex, msg.text);
       },
       onError: function (message) {
         setOnlineStatus(message, false);
       },
       onDisconnected: function () {
         if (onlineState) {
-          setOnlineStatus('与房间连接已断开，请重新加入或切换单机模式', false);
+          setOnlineStatus('与房间连接已断开，请重新加入或返回大厅', false);
           openOnlineModal();
         }
       },
       onLeft: function () {
-        leaveOnlineToLocal();
+        showHomeView();
       },
     });
-  }
-
-  function leaveOnlineToLocal() {
-    if (mpClient) mpClient.disconnect();
-    onlineState = null;
-    chatMessages = [];
-    document.getElementById('modal-online').classList.add('hidden');
-    elChatDrawer.classList.add('hidden');
-    initLocalTournament(engine.config);
   }
 
   function openOnlineModal() {
@@ -4201,7 +4413,7 @@
         url: url,
         shareable: false,
         warning:
-          '⚠️ 这是你电脑的本地文件路径 (file:///)，异地好友无法直接打开！请先双击运行目录里的「一键公网联机.bat」，用生成的 https:// 公网网址打开游戏并建房，再把链接发给好友。',
+          '⚠️ 这是本地文件路径 (file:///)，好友无法打开！请打开公网部署网址后再建房并复制邀请链接。',
       };
     }
     if (/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(url)) {
@@ -4209,15 +4421,14 @@
         url: url,
         shareable: false,
         warning:
-          '⚠️ 这是本机地址 (localhost)，只有你自己能打开，异地好友进不去！请双击运行「一键公网联机.bat」，通过生成的 https:// 公网网址打开本页面后再建房复制链接。',
+          '⚠️ 这是本机地址 (localhost)，异地好友无法访问！请通过公网网址打开本页面后再建房复制链接。',
       };
     }
     if (/^https?:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url)) {
       return {
         url: url,
         shareable: true,
-        warning:
-          'ℹ️ 这是局域网地址，仅限连接同一个 Wi-Fi 的好友进入。如需异地好友加入，请双击运行「一键公网联机.bat」生成 https:// 公网链接。',
+        warning: 'ℹ️ 这是局域网地址，仅限同一 Wi-Fi 好友进入；异地请使用公网网址。',
       };
     }
     return { url: url, shareable: true, warning: '' };
@@ -4237,7 +4448,7 @@
 
   function toggleAdvisor() {
     advisorEnabled = !advisorEnabled;
-    renderAdvisor(getViewState());
+    if (currentView === 'game') renderAdvisor(getViewState());
   }
 
   function togglePeekMode() {
@@ -4250,6 +4461,47 @@
 
   // ===== Event Bindings =====
   function bindEvents() {
+    // Home Screen Mode Buttons
+    document.getElementById('btn-home-vs-ai').onclick = function () {
+      const players = parseInt(document.getElementById('home-ai-players').value, 10);
+      const chips = parseInt(document.getElementById('home-ai-chips').value, 10);
+      const sb = parseInt(document.getElementById('home-ai-blinds').value, 10);
+      document.getElementById('set-players').value = String(players);
+      document.getElementById('set-chips').value = String(chips);
+      document.getElementById('set-blinds').value = String(sb);
+      initLocalTournament({
+        playerCount: players,
+        startingChips: chips,
+        smallBlind: sb,
+        bigBlind: sb * 2,
+        blindIncreaseEvery: 0,
+      });
+    };
+
+    document.getElementById('btn-home-create-room').onclick = function () {
+      openOnlineModal();
+    };
+
+    document.getElementById('btn-home-join-room').onclick = function () {
+      const quickCode = document.getElementById('home-quick-code').value.trim().toUpperCase();
+      if (quickCode) {
+        document.getElementById('online-room-code').value = quickCode;
+      }
+      openOnlineModal();
+      setTimeout(function () {
+        const input = document.getElementById('online-room-code');
+        if (input) input.focus();
+      }, 60);
+    };
+
+    document.getElementById('btn-back-home').onclick = showHomeView;
+    document.getElementById('btn-gameover-home').onclick = showHomeView;
+
+    document.getElementById('btn-skin').onclick = function () {
+      renderSkinCards('modal-skin-grid');
+      document.getElementById('modal-skins').classList.remove('hidden');
+    };
+
     elBtnOnline.onclick = openOnlineModal;
 
     elBtnChat.onclick = function () {
@@ -4300,12 +4552,11 @@
     tabWs.onclick = function () { setTransportTab('ws'); };
     tabP2p.onclick = function () { setTransportTab('p2p'); };
 
-    // Auto-fill server URL if opened over http/https
     const serverInput = document.getElementById('online-server-url');
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
       serverInput.value = window.location.origin;
     } else {
-      serverInput.value = 'http://localhost:8765';
+      serverInput.value = 'https://royal-texas-holdem.onrender.com';
     }
 
     document.getElementById('btn-create-room').onclick = async function () {
@@ -4373,13 +4624,13 @@
     document.getElementById('btn-back-table').onclick = function () {
       document.getElementById('modal-online').classList.add('hidden');
     };
-    document.getElementById('btn-leave-room').onclick = leaveOnlineToLocal;
+    document.getElementById('btn-leave-room').onclick = showHomeView;
 
     // Standard UI Controls
     elBtnAdvisor.onclick = toggleAdvisor;
     document.getElementById('btn-close-advisor').onclick = function () {
       advisorEnabled = false;
-      renderAdvisor(getViewState());
+      if (currentView === 'game') renderAdvisor(getViewState());
     };
     elBtnPeek.onclick = togglePeekMode;
 
@@ -4403,7 +4654,7 @@
       document.getElementById('modal-settings').classList.remove('hidden');
     };
     document.getElementById('btn-new-game').onclick = function () {
-      if (!isOnline()) initLocalTournament(engine.config);
+      if (!isOnline() && engine) initLocalTournament(engine.config);
     };
 
     document.querySelectorAll('[data-close]').forEach(function (btn) {
@@ -4447,11 +4698,12 @@
       startLocalHand();
     };
     document.getElementById('btn-restart-all').onclick = function () {
-      initLocalTournament(engine.config);
+      if (engine) initLocalTournament(engine.config);
     };
 
     // Keyboard shortcuts
     document.addEventListener('keydown', function (e) {
+      if (currentView !== 'game') return;
       if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) {
         return;
       }
@@ -4459,6 +4711,7 @@
       if (!document.getElementById('modal-ranks').classList.contains('hidden')) return;
       if (!document.getElementById('modal-gameover').classList.contains('hidden')) return;
       if (!document.getElementById('modal-online').classList.contains('hidden')) return;
+      if (!document.getElementById('modal-skins').classList.contains('hidden')) return;
 
       const view = getViewState();
       const key = e.key.toLowerCase();
@@ -4477,9 +4730,8 @@
       const avail = view.availableActions;
       if (!avail) return;
 
-      if (key === 'f') {
-        submitPlayerAction({ type: 'fold' });
-      } else if (key === 'c') {
+      if (key === 'f') submitPlayerAction({ type: 'fold' });
+      else if (key === 'c') {
         if (avail.canCheck) submitPlayerAction({ type: 'check' });
         else if (avail.canCall) submitPlayerAction({ type: 'call' });
       } else if (key === 'r' && avail.canRaise) {
@@ -4489,28 +4741,29 @@
       }
     });
 
-    // Check URL invite params (?room=XXXXXX&p2p=1)
+    // Check URL invite params (?room=XXXXXX&p2p=1) -> stay on home background & open join modal pre-filled
     const params = new URLSearchParams(window.location.search);
     const inviteRoom = params.get('room');
     if (inviteRoom) {
       document.getElementById('online-room-code').value = inviteRoom.toUpperCase();
+      document.getElementById('home-quick-code').value = inviteRoom.toUpperCase();
       if (params.get('p2p') === '1') setTransportTab('p2p');
       else setTransportTab('ws');
-      setTimeout(openOnlineModal, 120);
+      setTimeout(openOnlineModal, 140);
     }
   }
 
-  // Boot
+  // Boot directly to the Mode-Selection Home Lobby (do NOT auto-start a game!)
+  initAmbientMotes();
+  initFirstPersonParallax();
   renderHandRankingsModal();
   initMultiplayerClient();
   bindEvents();
-  initLocalTournament({
-    playerCount: 6,
-    startingChips: 2000,
-    smallBlind: 10,
-    bigBlind: 20,
-    blindIncreaseEvery: 0,
-  });
+  applySkin(currentSkinId);
+  // Support ?autostart=1 purely for automated screenshot verification
+  if (new URLSearchParams(window.location.search).get('autostart') === '1') {
+    initLocalTournament({ playerCount: 6, startingChips: 2000, smallBlind: 10, bigBlind: 20, blindIncreaseEvery: 0 });
+  }
 })();
 
 ;
