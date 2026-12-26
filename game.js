@@ -3,203 +3,386 @@
   'use strict';
 
   /**
-   * Handcrafted glossy SVG Eggy-style characters (蛋仔派对风格角色库)
-   * Short IDs (E1..E8) fit cleanly inside multiplayer avatar fields!
+   * High-fidelity Eggy Party (蛋仔派对) character renderer based on official 3D model details:
+   * - Dongdong羊 (Flying DongDong): Fluffy flocked snow-white wool cloud body, soft peach face,
+   *   iconic lensless RED ROUND GLASSES, shy pink blush, warm wool scarf & wooden artist palette!
+   * - 闪电狗 (闪电阿存): Electric cyan-blue & pure white body, pointed blue-yellow dog ears,
+   *   bright yellow lightning bolt chest/forehead emblem, jagged lightning tail & live electric arcs!
+   * - 原生五小只 (蛋小黄、蛋小绿、蛋小粉、蛋小蓝、蛋小黑) + 熊猫蛋仔:
+   *   Authentic plump capsule-egg blind-box proportions, matte-gloss 3D rim lighting, floating stubby
+   *   ball hands/feet, AND dynamic Eggy Party facial expressions (idle / thinking / happy / allin / fold / win)!
    */
+
+  function buildFace(mood, opts) {
+    const o = opts || {};
+    const dark = o.eyeColor || '#221715';
+    const blush = o.blush || '#ff7f9c';
+    const isDarkBody = !!o.isDarkBody;
+    const stroke = isDarkBody ? '#ffe066' : dark;
+
+    // 1. Folded / Defeated -> Classic Eggy 委屈泪眼 / 蚊香晕眼 + 蓝汗滴!
+    if (mood === 'fold') {
+      return (
+        '<g class="eggy-face-group">' +
+          // Squiggly dizzy/sad X_X or >_< eyes
+          '<path d="M33 51 L43 56 L33 60" fill="none" stroke="' + stroke + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M67 51 L57 56 L67 60" fill="none" stroke="' + stroke + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+          // Teardrops!
+          '<ellipse cx="34" cy="63" rx="3" ry="4.5" fill="#7dd3fc" opacity="0.9"/>' +
+          '<ellipse cx="66" cy="63" rx="3" ry="4.5" fill="#7dd3fc" opacity="0.9"/>' +
+          // Pouting wavy mouth
+          '<path d="M44 67 Q50 62 56 67" fill="none" stroke="' + stroke + '" stroke-width="2.5" stroke-linecap="round"/>' +
+          // Cute anime sweat drop on temple
+          '<path d="M77 36 C77 36 82 43 82 46 A5 5 0 1 1 72 46 C72 43 77 36 77 36 Z" fill="#60a5fa" stroke="#ffffff" stroke-width="1.2"/>' +
+        '</g>'
+      );
+    }
+
+    // 2. Winner -> 开心月牙大笑眼 + 粉颊!
+    if (mood === 'win' || mood === 'happy') {
+      return (
+        '<g class="eggy-face-group">' +
+          '<path d="M32 56 Q38 48 44 56" fill="none" stroke="' + stroke + '" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<path d="M56 56 Q62 48 68 56" fill="none" stroke="' + stroke + '" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<ellipse cx="29" cy="61" rx="6" ry="3.4" fill="' + blush + '" opacity="0.7"/>' +
+          '<ellipse cx="71" cy="61" rx="6" ry="3.4" fill="' + blush + '" opacity="0.7"/>' +
+          '<path d="M42 61 Q50 72 58 61 Z" fill="#ff6b81" stroke="' + stroke + '" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M45 65 Q50 69 55 65" fill="#ffb3c1"/>' +
+        '</g>'
+      );
+    }
+
+    // 3. All-In / Raise -> 爆燃星星眼 + 得意张嘴!
+    if (mood === 'allin' || mood === 'raise') {
+      const starCol = isDarkBody ? '#ffe066' : '#ffd026';
+      return (
+        '<g class="eggy-face-group">' +
+          '<polygon points="38,47 40.5,52 46,52.5 41.8,56 43,61.5 38,58.5 33,61.5 34.2,56 30,52.5 35.5,52" fill="' + starCol + '" stroke="' + dark + '" stroke-width="1.3" stroke-linejoin="round"/>' +
+          '<polygon points="62,47 64.5,52 70,52.5 65.8,56 67,61.5 62,58.5 57,61.5 58.2,56 54,52.5 59.5,52" fill="' + starCol + '" stroke="' + dark + '" stroke-width="1.3" stroke-linejoin="round"/>' +
+          '<ellipse cx="29" cy="62" rx="5.5" ry="3" fill="' + blush + '" opacity="0.65"/>' +
+          '<ellipse cx="71" cy="62" rx="5.5" ry="3" fill="' + blush + '" opacity="0.65"/>' +
+          '<path d="M43 63 Q50 72 57 63 Z" fill="#ff6b81" stroke="' + stroke + '" stroke-width="2" stroke-linejoin="round"/>' +
+        '</g>'
+      );
+    }
+
+    // 4. Thinking -> 机灵斜看眼神 + 思考小嘴!
+    if (mood === 'thinking') {
+      return (
+        '<g class="eggy-face-group">' +
+          '<ellipse cx="38" cy="54" rx="5.2" ry="5.6" fill="' + (isDarkBody ? '#ffe066' : dark) + '"/>' +
+          '<ellipse cx="62" cy="54" rx="5.2" ry="5.6" fill="' + (isDarkBody ? '#ffe066' : dark) + '"/>' +
+          '<circle cx="40" cy="52.5" r="2.1" fill="' + (isDarkBody ? '#1c1917' : '#ffffff') + '"/>' +
+          '<circle cx="64" cy="52.5" r="2.1" fill="' + (isDarkBody ? '#1c1917' : '#ffffff') + '"/>' +
+          '<ellipse cx="29" cy="61" rx="5.2" ry="3" fill="' + blush + '" opacity="0.58"/>' +
+          '<ellipse cx="71" cy="61" rx="5.2" ry="3" fill="' + blush + '" opacity="0.58"/>' +
+          '<circle cx="51" cy="64" r="2.6" fill="none" stroke="' + stroke + '" stroke-width="2.3"/>' +
+        '</g>'
+      );
+    }
+
+    // 5. Default Idle face (character-tailored!)
+    return o.defaultFace || (
+      '<g class="eggy-face-group eggy-eyes-blink">' +
+        '<ellipse cx="37.5" cy="54" rx="4.9" ry="5.6" fill="' + dark + '"/>' +
+        '<ellipse cx="62.5" cy="54" rx="4.9" ry="5.6" fill="' + dark + '"/>' +
+        '<circle cx="35.8" cy="51.8" r="2" fill="#ffffff"/>' +
+        '<circle cx="60.8" cy="51.8" r="2" fill="#ffffff"/>' +
+        '<circle cx="39.2" cy="56" r="1" fill="#ffffff" opacity="0.8"/>' +
+        '<circle cx="64.2" cy="56" r="1" fill="#ffffff" opacity="0.8"/>' +
+        '<ellipse cx="28.5" cy="61.5" rx="5.8" ry="3.3" fill="' + blush + '" opacity="0.62"/>' +
+        '<ellipse cx="71.5" cy="61.5" rx="5.8" ry="3.3" fill="' + blush + '" opacity="0.62"/>' +
+        '<path d="M44 63 Q50 68.5 56 63" fill="none" stroke="' + dark + '" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</g>'
+    );
+  }
+
   const EGGY_CHARACTERS = [
     {
       id: 'E1',
       key: 'yellow',
       name: '蛋小黄',
       title: '元气原生蛋',
-      bodyTop: '#ffe96b',
-      bodyMid: '#ffd026',
-      bodyBot: '#f0a60c',
-      cheek: '#ff8da1',
-      accent: '#ff9800',
-      extraSvg:
-        // Iconic cute top hair curl
-        '<path d="M50 18 C46 8, 56 4, 59 11 C61 15, 55 18, 53 19" fill="none" stroke="#e59400" stroke-width="4" stroke-linecap="round"/>' +
-        '<path d="M50 18 C47 9, 55 6, 58 12" fill="none" stroke="#ffe96b" stroke-width="2" stroke-linecap="round"/>',
-      faceSvg:
-        '<ellipse cx="38" cy="54" rx="4.6" ry="5.4" fill="#231815"/>' +
-        '<ellipse cx="62" cy="54" rx="4.6" ry="5.4" fill="#231815"/>' +
-        '<circle cx="36.5" cy="51.8" r="1.8" fill="#ffffff"/>' +
-        '<circle cx="60.5" cy="51.8" r="1.8" fill="#ffffff"/>' +
-        '<ellipse cx="30" cy="61" rx="5.5" ry="3.2" fill="#ff7d95" opacity="0.58"/>' +
-        '<ellipse cx="70" cy="61" rx="5.5" ry="3.2" fill="#ff7d95" opacity="0.58"/>' +
-        '<path d="M44 62 Q50 68 56 62" fill="none" stroke="#3b2214" stroke-width="2.6" stroke-linecap="round"/>',
+      bodyTop: '#fff176',
+      bodyMid: '#ffd426',
+      bodyBot: '#f09d0a',
+      rimColor: '#fff9c4',
+      cheek: '#ff7f9c',
+      accent: '#ffbe26',
+      backSvg: '',
+      frontSvg:
+        // Signature round hair ahoge curl on top of 蛋小黄
+        '<path d="M50 17 C45 6, 58 2, 60 11 C61 16, 54 19, 52 19" fill="none" stroke="#e08900" stroke-width="4.4" stroke-linecap="round"/>' +
+        '<path d="M50 17 C46 8, 56 5, 58 12" fill="none" stroke="#fff176" stroke-width="2.2" stroke-linecap="round"/>' +
+        // Cute red-white sneaker accents on feet (official Yeggy motif)
+        '<path d="M27 96 Q36 101 45 96 L44 99 Q36 103 28 99 Z" fill="#ef4444"/>' +
+        '<path d="M55 96 Q64 101 73 96 L72 99 Q64 103 56 99 Z" fill="#ef4444"/>',
+      faceOpts: { blush: '#ff7b96' },
     },
     {
       id: 'E2',
       key: 'dongdong',
       name: 'Dongdong羊',
-      title: '软萌人气王',
-      bodyTop: '#fffaf0',
-      bodyMid: '#f7efe2',
-      bodyBot: '#e3d5c1',
-      cheek: '#ff90a8',
-      accent: '#f472b6',
-      extraSvg:
-        // Fluffy wool cloud hood & floppy sheep ears!
-        '<g class="eggy-wool">' +
+      title: '小画家萌羊',
+      bodyTop: '#ffffff',
+      bodyMid: '#faf4ea',
+      bodyBot: '#e5d8c5',
+      rimColor: '#ffffff',
+      cheek: '#ff8da8',
+      accent: '#ef4444',
+      specialFx: 'dongdong-clouds',
+      // Behind body: fluffy wool silhouette & floppy sheep ears
+      backSvg:
+        '<g>' +
           // Floppy sheep ears
-          '<ellipse cx="19" cy="48" rx="9" ry="14" transform="rotate(24 19 48)" fill="#f7efe2" stroke="#dcc9b0" stroke-width="2"/>' +
-          '<ellipse cx="19" cy="49" rx="5" ry="9" transform="rotate(24 19 49)" fill="#ffb8c8"/>' +
-          '<ellipse cx="81" cy="48" rx="9" ry="14" transform="rotate(-24 81 48)" fill="#f7efe2" stroke="#dcc9b0" stroke-width="2"/>' +
-          '<ellipse cx="81" cy="49" rx="5" ry="9" transform="rotate(-24 81 49)" fill="#ffb8c8"/>' +
-          // Fluffy cotton crown puffs
-          '<circle cx="34" cy="24" r="11" fill="#ffffff" stroke="#e8dcc8" stroke-width="1.6"/>' +
-          '<circle cx="50" cy="19" r="13" fill="#ffffff" stroke="#e8dcc8" stroke-width="1.6"/>' +
-          '<circle cx="66" cy="24" r="11" fill="#ffffff" stroke="#e8dcc8" stroke-width="1.6"/>' +
-          '<circle cx="24" cy="34" r="9" fill="#ffffff" stroke="#e8dcc8" stroke-width="1.4"/>' +
-          '<circle cx="76" cy="34" r="9" fill="#ffffff" stroke="#e8dcc8" stroke-width="1.4"/>' +
-          // Little pastel pink neckerchief
-          '<path d="M32 82 Q50 91 68 82 L62 93 Q50 97 38 93 Z" fill="#ff8fb1" stroke="#e06389" stroke-width="1.4"/>' +
-          '<circle cx="50" cy="88" r="3.5" fill="#ffe066"/>' +
+          '<ellipse cx="14" cy="50" rx="10" ry="15" transform="rotate(26 14 50)" fill="#fbf5ec" stroke="#d9cab4" stroke-width="2"/>' +
+          '<ellipse cx="14.5" cy="51" rx="5.5" ry="9.5" transform="rotate(26 14.5 51)" fill="#ffc0cf"/>' +
+          '<ellipse cx="86" cy="50" rx="10" ry="15" transform="rotate(-26 86 50)" fill="#fbf5ec" stroke="#d9cab4" stroke-width="2"/>' +
+          '<ellipse cx="85.5" cy="51" rx="5.5" ry="9.5" transform="rotate(-26 85.5 51)" fill="#ffc0cf"/>' +
+          // Outer flocked cloud silhouette puffs
+          '<circle cx="24" cy="30" r="12" fill="#ffffff" stroke="#e6d9c7" stroke-width="1.6"/>' +
+          '<circle cx="76" cy="30" r="12" fill="#ffffff" stroke="#e6d9c7" stroke-width="1.6"/>' +
+          '<circle cx="17" cy="68" r="10" fill="#fbf5ec" stroke="#e6d9c7" stroke-width="1.4"/>' +
+          '<circle cx="83" cy="68" r="10" fill="#fbf5ec" stroke="#e6d9c7" stroke-width="1.4"/>' +
         '</g>',
-      faceSvg:
-        '<circle cx="39" cy="54" r="4.2" fill="#3a2822"/>' +
-        '<circle cx="61" cy="54" r="4.2" fill="#3a2822"/>' +
-        '<circle cx="37.6" cy="52.4" r="1.5" fill="#ffffff"/>' +
-        '<circle cx="59.6" cy="52.4" r="1.5" fill="#ffffff"/>' +
-        '<ellipse cx="30" cy="60.5" rx="6" ry="3.5" fill="#ff85a2" opacity="0.65"/>' +
-        '<ellipse cx="70" cy="60.5" rx="6" ry="3.5" fill="#ff85a2" opacity="0.65"/>' +
-        // Cute 'w' sheep mouth + tiny pink nose
-        '<ellipse cx="50" cy="58.5" rx="2.6" ry="1.8" fill="#ff8ca6"/>' +
-        '<path d="M44 62 Q47 65.5 50 62 Q53 65.5 56 62" fill="none" stroke="#4a3128" stroke-width="2.2" stroke-linecap="round"/>',
+      frontSvg:
+        '<g>' +
+          // Soft peach-pink inner face window (official Flying DongDong trait!)
+          '<ellipse cx="50" cy="56" rx="28" ry="22" fill="#ffefe5"/>' +
+          // Fluffy cotton cloud crown puffs framing top of head
+          '<circle cx="33" cy="23" r="11.5" fill="#ffffff" stroke="#e8dccb" stroke-width="1.5"/>' +
+          '<circle cx="50" cy="18" r="13.5" fill="#ffffff" stroke="#e8dccb" stroke-width="1.5"/>' +
+          '<circle cx="67" cy="23" r="11.5" fill="#ffffff" stroke="#e8dccb" stroke-width="1.5"/>' +
+          '<circle cx="23" cy="34" r="9.5" fill="#ffffff" stroke="#e8dccb" stroke-width="1.4"/>' +
+          '<circle cx="77" cy="34" r="9.5" fill="#ffffff" stroke="#e8dccb" stroke-width="1.4"/>' +
+          // Cozy white flocked neck scarf puffs
+          '<circle cx="35" cy="82" r="8" fill="#ffffff" stroke="#e6d9c7" stroke-width="1.3"/>' +
+          '<circle cx="50" cy="84" r="8.5" fill="#ffffff" stroke="#e6d9c7" stroke-width="1.3"/>' +
+          '<circle cx="65" cy="82" r="8" fill="#ffffff" stroke="#e6d9c7" stroke-width="1.3"/>' +
+          // Mini wooden artist palette tucked at hip (official DongDong painter accessory!)
+          '<g transform="translate(69 78) rotate(16)">' +
+            '<ellipse cx="0" cy="0" rx="11" ry="8" fill="#c68b59" stroke="#7c4a21" stroke-width="1.4"/>' +
+            '<circle cx="-5" cy="-2" r="2" fill="#ef4444"/>' +
+            '<circle cx="0" cy="-4" r="2" fill="#facc15"/>' +
+            '<circle cx="5" cy="-1" r="2" fill="#3b82f6"/>' +
+            '<circle cx="3" cy="4" r="1.8" fill="#22c55e"/>' +
+            '<circle cx="-4" cy="3" r="2.2" fill="#ffefe5"/>' +
+          '</g>' +
+        '</g>',
+      // Rendered ON TOP of face so the iconic RED ROUND GLASSES sit crisply over the eyes!
+      overlaySvg:
+        '<g class="dongdong-glasses">' +
+          '<circle cx="37.5" cy="54" r="10.2" fill="rgba(255,255,255,0.08)" stroke="#e12d39" stroke-width="3.1"/>' +
+          '<circle cx="62.5" cy="54" r="10.2" fill="rgba(255,255,255,0.08)" stroke="#e12d39" stroke-width="3.1"/>' +
+          '<path d="M47.7 54 Q50 51.5 52.3 54" fill="none" stroke="#e12d39" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<line x1="27.3" y1="53" x2="21.5" y2="50" stroke="#e12d39" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<line x1="72.7" y1="53" x2="78.5" y2="50" stroke="#e12d39" stroke-width="2.4" stroke-linecap="round"/>' +
+        '</g>',
+      faceOpts: {
+        eyeColor: '#3a2420',
+        blush: '#ff8da8',
+        defaultFace:
+          '<g class="eggy-face-group eggy-eyes-blink">' +
+            '<circle cx="37.5" cy="54" r="3.9" fill="#3a2420"/>' +
+            '<circle cx="62.5" cy="54" r="3.9" fill="#3a2420"/>' +
+            '<circle cx="36.2" cy="52.4" r="1.5" fill="#ffffff"/>' +
+            '<circle cx="61.2" cy="52.4" r="1.5" fill="#ffffff"/>' +
+            '<ellipse cx="29" cy="62" rx="6.2" ry="3.4" fill="#ff85a2" opacity="0.72"/>' +
+            '<ellipse cx="71" cy="62" rx="6.2" ry="3.4" fill="#ff85a2" opacity="0.72"/>' +
+            '<ellipse cx="50" cy="59.5" rx="2.4" ry="1.6" fill="#ff8da8"/>' +
+            '<path d="M45 63.5 Q47.5 66.5 50 63.5 Q52.5 66.5 55 63.5" fill="none" stroke="#4a2c24" stroke-width="2.1" stroke-linecap="round"/>' +
+          '</g>',
+      },
     },
     {
       id: 'E3',
       key: 'shandian',
-      name: '闪电狗',
-      title: '疾风神犬',
-      bodyTop: '#ffd178',
-      bodyMid: '#f2a944',
-      bodyBot: '#cc7a1b',
-      cheek: '#ff8078',
-      accent: '#facc15',
-      extraSvg:
-        // Perky Shiba / Dog ears + white snout mask + glowing lightning bolt + red bandana!
+      name: '闪电阿存',
+      title: '电光闪电狗',
+      // Official 闪电阿存 palette: Electric Bright Blue + Pure White + Yellow Lightning!
+      bodyTop: '#67e8f9',
+      bodyMid: '#0ea5e9',
+      bodyBot: '#0369a1',
+      rimColor: '#cffafe',
+      cheek: '#ff8ea1',
+      accent: '#fde047',
+      specialFx: 'electric-aura',
+      backSvg:
         '<g>' +
-          '<polygon points="24,36 18,12 40,22" fill="#e5932c" stroke="#9e5a0c" stroke-width="2" stroke-linejoin="round"/>' +
-          '<polygon points="25,31 22,17 35,24" fill="#ffe7be"/>' +
-          '<polygon points="76,36 82,12 60,22" fill="#e5932c" stroke="#9e5a0c" stroke-width="2" stroke-linejoin="round"/>' +
-          '<polygon points="75,31 78,17 65,24" fill="#ffe7be"/>' +
-          // Cream lower face patch
-          '<ellipse cx="50" cy="64" rx="23" ry="15" fill="#fff4de" opacity="0.95"/>' +
-          // Glowing Lightning Bolt on forehead!
-          '<polygon points="52,24 44,37 50,37 47,47 57,34 51,34" fill="#fff24d" stroke="#d97706" stroke-width="1.3" stroke-linejoin="round"/>' +
-          // Cool red speed scarf
-          '<path d="M27 80 Q50 90 73 80 L70 90 Q50 98 30 90 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>' +
-          '<polygon points="62,86 78,94 69,98 58,90" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>' +
+          // Electric jagged yellow lightning tail popping out behind!
+          '<polygon class="eggy-tail-wag" points="80,72 95,60 88,73 99,69 83,86 87,76" fill="#fde047" stroke="#ca8a04" stroke-width="1.5" stroke-linejoin="round"/>' +
+          // Sleek perked electric-blue dog ears with bright yellow/white inner ear!
+          '<polygon points="21,39 14,9 41,23" fill="#0ea5e9" stroke="#075985" stroke-width="2.2" stroke-linejoin="round"/>' +
+          '<polygon points="23,33 19,16 35,25" fill="#fef08a"/>' +
+          '<polygon points="79,39 86,9 59,23" fill="#0ea5e9" stroke="#075985" stroke-width="2.2" stroke-linejoin="round"/>' +
+          '<polygon points="77,33 81,16 65,25" fill="#fef08a"/>' +
         '</g>',
-      faceSvg:
-        // Determined cool eyebrows + bright eyes
-        '<path d="M33 48 L43 50" stroke="#4a280a" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<path d="M67 48 L57 50" stroke="#4a280a" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<circle cx="38.5" cy="55" r="4.3" fill="#1f1612"/>' +
-        '<circle cx="61.5" cy="55" r="4.3" fill="#1f1612"/>' +
-        '<circle cx="37" cy="53.3" r="1.6" fill="#ffffff"/>' +
-        '<circle cx="60" cy="53.3" r="1.6" fill="#ffffff"/>' +
-        '<ellipse cx="50" cy="60.5" rx="3.8" ry="2.6" fill="#2c1810"/>' +
-        '<path d="M44 65 Q50 70 56 65" fill="none" stroke="#3b2010" stroke-width="2.4" stroke-linecap="round"/>',
+      frontSvg:
+        '<g>' +
+          // Official white snout & belly speed-pattern mask
+          '<path d="M22 57 C22 44, 36 41, 50 41 C64 41, 78 44, 78 57 C78 78, 66 92, 50 92 C34 92, 22 78, 22 57 Z" fill="#f8fafc"/>' +
+          // Dynamic electric blue cheek stripes
+          '<path d="M16 55 L27 52 L24 58 Z" fill="#38bdf8"/>' +
+          '<path d="M84 55 L73 52 L76 58 Z" fill="#38bdf8"/>' +
+          // Iconic Bright Yellow Lightning Bolt on forehead!
+          '<polygon points="53,21 43,35 50,35 46,46 59,31 52,31" fill="#fde047" stroke="#ca8a04" stroke-width="1.5" stroke-linejoin="round"/>' +
+          // Sleek yellow-blue collar stripe + glowing chest bolt
+          '<path d="M28 79 Q50 87 72 79 L70 84 Q50 92 30 84 Z" fill="#0284c7"/>' +
+          '<polygon points="51,78 46,85 50,85 48,91 55,83 51,83" fill="#fef08a"/>' +
+        '</g>',
+      // Animated crackling electric cyan-yellow arcs around 闪电阿存!
+      overlaySvg:
+        '<g class="electric-arcs">' +
+          '<polyline points="6,40 13,44 8,51 15,55" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<polyline points="94,35 87,40 92,47 85,52" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</g>',
+      faceOpts: {
+        eyeColor: '#0c2340',
+        blush: '#ff8da6',
+        defaultFace:
+          '<g class="eggy-face-group eggy-eyes-blink">' +
+            '<path d="M31 48 L43 51" stroke="#075985" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<path d="M69 48 L57 51" stroke="#075985" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<circle cx="38" cy="56" r="4.8" fill="#0c2340"/>' +
+            '<circle cx="62" cy="56" r="4.8" fill="#0c2340"/>' +
+            '<circle cx="36.4" cy="54" r="1.9" fill="#67e8f9"/>' +
+            '<circle cx="60.4" cy="54" r="1.9" fill="#67e8f9"/>' +
+            '<circle cx="39.5" cy="57.8" r="1" fill="#ffffff"/>' +
+            '<circle cx="63.5" cy="57.8" r="1" fill="#ffffff"/>' +
+            '<ellipse cx="50" cy="61" rx="3.8" ry="2.4" fill="#0f172a"/>' +
+            '<path d="M43 65.5 Q50 71.5 57 65.5" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</g>',
+      },
     },
     {
       id: 'E4',
       key: 'green',
       name: '蛋小绿',
       title: '清新原生蛋',
-      bodyTop: '#a3f78b',
+      bodyTop: '#b7fb9a',
       bodyMid: '#58d66b',
-      bodyBot: '#29a64a',
+      bodyBot: '#249c46',
+      rimColor: '#dcfce7',
       cheek: '#ff8da6',
       accent: '#34d399',
-      extraSvg:
-        // Adorable twin sprout leaf on head!
-        '<path d="M50 20 Q50 10 43 7" fill="none" stroke="#1f8c3d" stroke-width="3" stroke-linecap="round"/>' +
-        '<ellipse cx="39" cy="8" rx="7" ry="4" transform="rotate(-24 39 8)" fill="#7df268" stroke="#1f8c3d" stroke-width="1.6"/>' +
-        '<ellipse cx="59" cy="9" rx="6.5" ry="3.8" transform="rotate(24 59 9)" fill="#7df268" stroke="#1f8c3d" stroke-width="1.6"/>',
-      faceSvg:
-        '<circle cx="38" cy="54" r="4.5" fill="#1d241c"/>' +
-        '<path d="M57 54 Q62 49 67 54" fill="none" stroke="#1d241c" stroke-width="3" stroke-linecap="round"/>' +
-        '<circle cx="36.5" cy="52" r="1.7" fill="#ffffff"/>' +
-        '<ellipse cx="29" cy="60.5" rx="5.2" ry="3" fill="#ff7f9b" opacity="0.58"/>' +
-        '<ellipse cx="71" cy="60.5" rx="5.2" ry="3" fill="#ff7f9b" opacity="0.58"/>' +
-        '<path d="M44 62 Q50 69 56 62" fill="none" stroke="#1d361d" stroke-width="2.5" stroke-linecap="round"/>',
+      backSvg: '',
+      frontSvg:
+        // Twin fresh sprout leaves swaying gently
+        '<g class="eggy-sprout">' +
+          '<path d="M50 19 Q50 9 43 7" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>' +
+          '<ellipse cx="38" cy="8" rx="7.5" ry="4.2" transform="rotate(-24 38 8)" fill="#86efac" stroke="#15803d" stroke-width="1.6"/>' +
+          '<ellipse cx="60" cy="9" rx="7" ry="4" transform="rotate(24 60 9)" fill="#86efac" stroke="#15803d" stroke-width="1.6"/>' +
+        '</g>',
+      faceOpts: {
+        eyeColor: '#162b1c',
+        blush: '#ff809c',
+        defaultFace:
+          '<g class="eggy-face-group eggy-eyes-blink">' +
+            '<ellipse cx="37.5" cy="54" rx="4.8" ry="5.4" fill="#162b1c"/>' +
+            '<path d="M56.5 54.5 Q62 48.5 67.5 54.5" fill="none" stroke="#162b1c" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<circle cx="35.8" cy="51.8" r="1.9" fill="#ffffff"/>' +
+            '<ellipse cx="28.5" cy="61.5" rx="5.5" ry="3.2" fill="#ff7f9b" opacity="0.62"/>' +
+            '<ellipse cx="71.5" cy="61.5" rx="5.5" ry="3.2" fill="#ff7f9b" opacity="0.62"/>' +
+            '<path d="M44 62.5 Q50 69.5 56 62.5" fill="none" stroke="#162b1c" stroke-width="2.6" stroke-linecap="round"/>' +
+          '</g>',
+      },
     },
     {
       id: 'E5',
       key: 'pink',
       name: '蛋小粉',
       title: '甜心原生蛋',
-      bodyTop: '#ffc4dc',
-      bodyMid: '#ff8db8',
-      bodyBot: '#e35d93',
-      cheek: '#ff5286',
+      bodyTop: '#ffd1e6',
+      bodyMid: '#ff8fb9',
+      bodyBot: '#de548d',
+      rimColor: '#fce7f3',
+      cheek: '#ff4d84',
       accent: '#f472b6',
-      extraSvg:
-        // Cute pastel ribbon bow on top!
-        '<g transform="translate(50 18)">' +
-          '<ellipse cx="-10" cy="-2" rx="9" ry="5.5" transform="rotate(-18 -10 -2)" fill="#fff0f6" stroke="#e35d93" stroke-width="1.8"/>' +
-          '<ellipse cx="10" cy="-2" rx="9" ry="5.5" transform="rotate(18 10 -2)" fill="#fff0f6" stroke="#e35d93" stroke-width="1.8"/>' +
-          '<circle cx="0" cy="-1" r="4" fill="#ffe066" stroke="#e35d93" stroke-width="1.4"/>' +
+      backSvg: '',
+      frontSvg:
+        '<g transform="translate(50 17)">' +
+          '<ellipse cx="-10" cy="-2" rx="9.5" ry="5.8" transform="rotate(-18 -10 -2)" fill="#fff0f6" stroke="#de548d" stroke-width="1.8"/>' +
+          '<ellipse cx="10" cy="-2" rx="9.5" ry="5.8" transform="rotate(18 10 -2)" fill="#fff0f6" stroke="#de548d" stroke-width="1.8"/>' +
+          '<circle cx="0" cy="-1" r="4.2" fill="#ffe066" stroke="#de548d" stroke-width="1.4"/>' +
         '</g>',
-      faceSvg:
-        '<ellipse cx="38" cy="54" rx="4.7" ry="5.5" fill="#2b1620"/>' +
-        '<ellipse cx="62" cy="54" rx="4.7" ry="5.5" fill="#2b1620"/>' +
-        '<circle cx="36.4" cy="51.6" r="2" fill="#ffffff"/>' +
-        '<circle cx="60.4" cy="51.6" r="2" fill="#ffffff"/>' +
-        '<circle cx="39.5" cy="55.8" r="1" fill="#ffffff"/>' +
-        '<circle cx="63.5" cy="55.8" r="1" fill="#ffffff"/>' +
-        '<ellipse cx="29" cy="61" rx="5.8" ry="3.4" fill="#ff4d84" opacity="0.48"/>' +
-        '<ellipse cx="71" cy="61" rx="5.8" ry="3.4" fill="#ff4d84" opacity="0.48"/>' +
-        '<path d="M45 62 Q50 67 55 62" fill="none" stroke="#4a1c31" stroke-width="2.4" stroke-linecap="round"/>',
+      faceOpts: {
+        eyeColor: '#2e1422',
+        blush: '#ff4d84',
+        defaultFace:
+          '<g class="eggy-face-group eggy-eyes-blink">' +
+            '<ellipse cx="37.5" cy="54" rx="5" ry="5.8" fill="#2e1422"/>' +
+            '<ellipse cx="62.5" cy="54" rx="5" ry="5.8" fill="#2e1422"/>' +
+            '<circle cx="35.8" cy="51.5" r="2.2" fill="#ffffff"/>' +
+            '<circle cx="60.8" cy="51.5" r="2.2" fill="#ffffff"/>' +
+            '<circle cx="39.5" cy="56.2" r="1.1" fill="#ffffff"/>' +
+            '<circle cx="64.5" cy="56.2" r="1.1" fill="#ffffff"/>' +
+            '<ellipse cx="28" cy="61.5" rx="6" ry="3.4" fill="#ff4d84" opacity="0.5"/>' +
+            '<ellipse cx="72" cy="61.5" rx="6" ry="3.4" fill="#ff4d84" opacity="0.5"/>' +
+            '<path d="M45 62.5 Q50 67.5 55 62.5" fill="none" stroke="#4a1c31" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</g>',
+      },
     },
     {
       id: 'E6',
       key: 'blue',
       name: '蛋小蓝',
-      title: '冷静原生蛋',
-      bodyTop: '#9be2ff',
-      bodyMid: '#4fb8f7',
-      bodyBot: '#2182d6',
+      title: '高冷小霸总',
+      bodyTop: '#a5e5ff',
+      bodyMid: '#4cb5f5',
+      bodyBot: '#1d7cd1',
+      rimColor: '#e0f2fe',
       cheek: '#ff8da6',
       accent: '#38bdf8',
-      extraSvg:
-        // Cute sky star pin + sporty cap brim
-        '<path d="M27 33 Q50 18 73 33 Q50 28 27 33 Z" fill="#1e56a0" stroke="#93c5fd" stroke-width="1.5"/>' +
-        '<polygon points="50,14 52,19 58,19 53,22 55,27 50,24 45,27 47,22 42,19 48,19" fill="#ffe066" stroke="#b45309" stroke-width="1"/>',
-      faceSvg:
-        '<rect x="33" y="49" width="11" height="8" rx="4" fill="#132033"/>' +
-        '<rect x="56" y="49" width="11" height="8" rx="4" fill="#132033"/>' +
-        '<circle cx="37" cy="51.5" r="1.7" fill="#ffffff"/>' +
-        '<circle cx="60" cy="51.5" r="1.7" fill="#ffffff"/>' +
-        '<ellipse cx="29" cy="61" rx="5" ry="2.8" fill="#ff8da6" opacity="0.48"/>' +
-        '<ellipse cx="71" cy="61" rx="5" ry="2.8" fill="#ff8da6" opacity="0.48"/>' +
-        '<path d="M44 63 Q51 66 57 61" fill="none" stroke="#132a47" stroke-width="2.5" stroke-linecap="round"/>',
+      backSvg: '',
+      frontSvg:
+        '<path d="M27 31 Q50 16 73 31 Q50 26 27 31 Z" fill="#1e40af" stroke="#93c5fd" stroke-width="1.6"/>' +
+        '<polygon points="50,12 52,17 58,17 53,20.5 55,26 50,22.5 45,26 47,20.5 42,17 48,17" fill="#fde047" stroke="#b45309" stroke-width="1"/>',
+      faceOpts: {
+        eyeColor: '#0f1f38',
+        blush: '#ff8da6',
+        defaultFace:
+          '<g class="eggy-face-group eggy-eyes-blink">' +
+            // Official cool aloof half-lidded eyes + confident smirk
+            '<path d="M32 50 L44 51.5" stroke="#0f1f38" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<path d="M68 50 L56 51.5" stroke="#0f1f38" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<ellipse cx="38" cy="55.5" rx="4.4" ry="4.4" fill="#0f1f38"/>' +
+            '<ellipse cx="62" cy="55.5" rx="4.4" ry="4.4" fill="#0f1f38"/>' +
+            '<circle cx="36.8" cy="53.8" r="1.6" fill="#ffffff"/>' +
+            '<circle cx="60.8" cy="53.8" r="1.6" fill="#ffffff"/>' +
+            '<path d="M44 64 Q52 66.5 58 61.5" fill="none" stroke="#0f1f38" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</g>',
+      },
     },
     {
       id: 'E7',
       key: 'black',
       name: '蛋小黑',
-      title: '暗黑大佬蛋',
-      bodyTop: '#5b6375',
-      bodyMid: '#2c313d',
-      bodyBot: '#14171f',
+      title: '反差萌黑蛋',
+      bodyTop: '#5b6378',
+      bodyMid: '#262b36',
+      bodyBot: '#10131a',
+      rimColor: '#94a3b8',
       cheek: '#f472b6',
       accent: '#a855f7',
-      extraSvg:
-        // Shiny mini golden crown!
-        '<polygon points="37,24 40,10 47,17 50,8 53,17 60,10 63,24" fill="#ffd43b" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>' +
-        '<circle cx="50" cy="17" r="2.2" fill="#ef4444"/>',
-      faceSvg:
-        // Glowing golden-cyan mischievous eyes
-        '<ellipse cx="38" cy="54" rx="5" ry="4.5" fill="#ffe066"/>' +
-        '<ellipse cx="62" cy="54" rx="5" ry="4.5" fill="#ffe066"/>' +
-        '<circle cx="38" cy="54" r="2.2" fill="#1a1410"/>' +
-        '<circle cx="62" cy="54" r="2.2" fill="#1a1410"/>' +
-        '<path d="M43 63 Q50 68 58 62" fill="none" stroke="#ffe066" stroke-width="2.4" stroke-linecap="round"/>',
+      backSvg: '',
+      frontSvg:
+        '<polygon points="36,23 39,9 46.5,16 50,7 53.5,16 61,9 64,23" fill="#ffd43b" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<circle cx="50" cy="16" r="2.4" fill="#ef4444"/>',
+      faceOpts: {
+        isDarkBody: true,
+        eyeColor: '#1a1410',
+        blush: '#f472b6',
+        defaultFace:
+          '<g class="eggy-face-group eggy-eyes-blink">' +
+            '<ellipse cx="38" cy="54" rx="5.2" ry="4.8" fill="#ffe066"/>' +
+            '<ellipse cx="62" cy="54" rx="5.2" ry="4.8" fill="#ffe066"/>' +
+            '<circle cx="38" cy="54" r="2.3" fill="#18120c"/>' +
+            '<circle cx="62" cy="54" r="2.3" fill="#18120c"/>' +
+            '<circle cx="36.8" cy="52.5" r="1" fill="#ffffff"/>' +
+            '<circle cx="60.8" cy="52.5" r="1" fill="#ffffff"/>' +
+            '<path d="M43 63.5 Q50 68.5 58 62.5" fill="none" stroke="#ffe066" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</g>',
+      },
     },
     {
       id: 'E8',
@@ -209,82 +392,92 @@
       bodyTop: '#ffffff',
       bodyMid: '#f3f4f6',
       bodyBot: '#d1d5db',
+      rimColor: '#ffffff',
       cheek: '#ff8da6',
       accent: '#10b981',
-      extraSvg:
-        '<circle cx="27" cy="24" r="9.5" fill="#1f2937"/>' +
-        '<circle cx="73" cy="24" r="9.5" fill="#1f2937"/>' +
-        // Bamboo leaf
-        '<ellipse cx="75" cy="14" rx="7" ry="3.5" transform="rotate(-25 75 14)" fill="#22c55e" stroke="#15803d" stroke-width="1.2"/>',
-      faceSvg:
-        '<ellipse cx="37" cy="54" rx="8" ry="6.5" transform="rotate(-14 37 54)" fill="#1f2937"/>' +
-        '<ellipse cx="63" cy="54" rx="8" ry="6.5" transform="rotate(14 63 54)" fill="#1f2937"/>' +
-        '<circle cx="38" cy="53" r="2.4" fill="#ffffff"/>' +
-        '<circle cx="62" cy="53" r="2.4" fill="#ffffff"/>' +
-        '<ellipse cx="50" cy="59" rx="3.2" ry="2.2" fill="#1f2937"/>' +
-        '<path d="M44 63 Q50 67.5 56 63" fill="none" stroke="#1f2937" stroke-width="2.3" stroke-linecap="round"/>',
+      backSvg:
+        '<circle cx="25" cy="24" r="10" fill="#1f2937"/>' +
+        '<circle cx="75" cy="24" r="10" fill="#1f2937"/>',
+      frontSvg:
+        '<ellipse cx="77" cy="14" rx="7.5" ry="3.8" transform="rotate(-25 77 14)" fill="#22c55e" stroke="#15803d" stroke-width="1.3"/>',
+      faceOpts: {
+        eyeColor: '#1f2937',
+        blush: '#ff8da6',
+        defaultFace:
+          '<g class="eggy-face-group eggy-eyes-blink">' +
+            '<ellipse cx="37" cy="54" rx="8.4" ry="6.8" transform="rotate(-14 37 54)" fill="#1f2937"/>' +
+            '<ellipse cx="63" cy="54" rx="8.4" ry="6.8" transform="rotate(14 63 54)" fill="#1f2937"/>' +
+            '<circle cx="38" cy="53" r="2.5" fill="#ffffff"/>' +
+            '<circle cx="62" cy="53" r="2.5" fill="#ffffff"/>' +
+            '<ellipse cx="50" cy="59.5" rx="3.4" ry="2.2" fill="#1f2937"/>' +
+            '<path d="M44 64 Q50 68.5 56 64" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>' +
+          '</g>',
+      },
     },
   ];
 
   const BY_ID = Object.create(null);
   EGGY_CHARACTERS.forEach(function (c) { BY_ID[c.id] = c; });
 
-  function getById(id) {
-    return BY_ID[id] || null;
-  }
+  function getById(id) { return BY_ID[id] || null; }
+  function isEggyId(val) { return !!(val && BY_ID[val]); }
 
-  function isEggyId(val) {
-    return !!(val && BY_ID[val]);
-  }
-
-  /**
-   * Resolve any player (local or online) to an Eggy character definition when in Eggy skin
-   */
   function resolveForPlayer(player, seatIndex) {
-    if (player && isEggyId(player.avatar)) {
-      return BY_ID[player.avatar];
-    }
-    // Map seats deterministically to popular Eggy cast!
-    const defaultOrder = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8'];
-    return BY_ID[defaultOrder[seatIndex % defaultOrder.length]];
+    if (player && isEggyId(player.avatar)) return BY_ID[player.avatar];
+    const order = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8'];
+    return BY_ID[order[seatIndex % order.length]];
   }
 
   let uidSeq = 0;
 
   /**
-   * Render a crisp, glossy, adorable SVG Eggy character!
+   * Render a rich 3D-shaded Eggy Party character with dynamic facial expression & animated limbs!
+   * @param {object|string} charOrId
+   * @param {number} sizePx
+   * @param {string} mood - 'idle' | 'thinking' | 'happy' | 'raise' | 'allin' | 'fold' | 'win'
    */
-  function renderSvg(charOrId, sizePx) {
+  function renderSvg(charOrId, sizePx, mood) {
     const c = typeof charOrId === 'string' ? (BY_ID[charOrId] || EGGY_CHARACTERS[0]) : (charOrId || EGGY_CHARACTERS[0]);
-    const sz = sizePx || 72;
+    const sz = sizePx || 78;
+    const m = mood || 'idle';
     const gid = 'eg_' + c.key + '_' + (++uidSeq);
+    const rimId = 'rim_' + c.key + '_' + uidSeq;
 
     return (
-      '<svg class="eggy-svg" viewBox="0 0 100 108" width="' + sz + '" height="' + Math.round(sz * 1.08) + '" aria-label="' + c.name + '">' +
+      '<svg class="eggy-svg eggy-mood-' + m + '" viewBox="0 0 100 108" width="' + sz + '" height="' + Math.round(sz * 1.08) + '" aria-label="' + c.name + '">' +
         '<defs>' +
-          '<radialGradient id="' + gid + '" cx="36%" cy="28%" r="72%">' +
+          '<radialGradient id="' + gid + '" cx="35%" cy="24%" r="74%">' +
             '<stop offset="0%" stop-color="' + c.bodyTop + '"/>' +
-            '<stop offset="58%" stop-color="' + c.bodyMid + '"/>' +
+            '<stop offset="56%" stop-color="' + c.bodyMid + '"/>' +
             '<stop offset="100%" stop-color="' + c.bodyBot + '"/>' +
           '</radialGradient>' +
+          '<linearGradient id="' + rimId + '" x1="0%" y1="100%" x2="0%" y2="0%">' +
+            '<stop offset="0%" stop-color="' + (c.rimColor || '#ffffff') + '" stop-opacity="0.45"/>' +
+            '<stop offset="40%" stop-color="' + (c.rimColor || '#ffffff') + '" stop-opacity="0"/>' +
+          '</linearGradient>' +
         '</defs>' +
-        // Soft ground shadow
-        '<ellipse cx="50" cy="100" rx="28" ry="6" fill="rgba(0,0,0,0.32)"/>' +
-        // Cute stubby feet
-        '<ellipse cx="36" cy="95" rx="9" ry="6" fill="' + c.bodyBot + '" stroke="rgba(0,0,0,0.2)" stroke-width="1.5"/>' +
-        '<ellipse cx="64" cy="95" rx="9" ry="6" fill="' + c.bodyBot + '" stroke="rgba(0,0,0,0.2)" stroke-width="1.5"/>' +
-        // Cute stubby arms waving
-        '<ellipse class="eggy-arm-l" cx="15" cy="64" rx="8.5" ry="6.5" transform="rotate(-24 15 64)" fill="' + c.bodyMid + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
-        '<ellipse class="eggy-arm-r" cx="85" cy="64" rx="8.5" ry="6.5" transform="rotate(24 85 64)" fill="' + c.bodyMid + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
-        // Iconic squishy glossy egg silhouette
-        '<path d="M50 18 C73 18, 86 42, 86 64 C86 84, 71 95, 50 95 C29 95, 14 84, 14 64 C14 42, 27 18, 50 18 Z" fill="url(#' + gid + ')" stroke="rgba(0,0,0,0.2)" stroke-width="2"/>' +
-        // Toy-like glossy specular highlight
-        '<ellipse cx="36" cy="34" rx="11" ry="6.5" transform="rotate(-26 36 34)" fill="rgba(255,255,255,0.45)"/>' +
-        '<circle cx="27" cy="43" r="3" fill="rgba(255,255,255,0.38)"/>' +
-        // Character-specific accessories (hood, ears, lightning bolt, bow, sprout, crown)
-        c.extraSvg +
-        // Character-specific expressive face
-        c.faceSvg +
+        // Soft ambient occlusion shadow under feet
+        '<ellipse class="eggy-shadow" cx="50" cy="101" rx="29" ry="5.8" fill="rgba(0,0,0,0.34)"/>' +
+        // Back accessories (ears, tail, wool outer puffs)
+        (c.backSvg || '') +
+        // Floating round stubby Eggy feet (authentic Eggy Party capsule limbs!)
+        '<ellipse class="eggy-foot-l" cx="35.5" cy="95" rx="9.5" ry="6.2" fill="' + c.bodyBot + '" stroke="rgba(0,0,0,0.2)" stroke-width="1.5"/>' +
+        '<ellipse class="eggy-foot-r" cx="64.5" cy="95" rx="9.5" ry="6.2" fill="' + c.bodyBot + '" stroke="rgba(0,0,0,0.2)" stroke-width="1.5"/>' +
+        // Floating round stubby Eggy hands (wave / clap / cheer!)
+        '<ellipse class="eggy-arm-l" cx="12.5" cy="64" rx="8.8" ry="7.2" transform="rotate(-22 12.5 64)" fill="' + c.bodyMid + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.6"/>' +
+        '<ellipse class="eggy-arm-r" cx="87.5" cy="64" rx="8.8" ry="7.2" transform="rotate(22 87.5 64)" fill="' + c.bodyMid + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.6"/>' +
+        // Plump round blind-box Eggy body with 3D rim reflection
+        '<path d="M50 17 C74 17, 88 41, 88 64 C88 85, 72 96, 50 96 C28 96, 12 85, 12 64 C12 41, 26 17, 50 17 Z" fill="url(#' + gid + ')" stroke="rgba(0,0,0,0.2)" stroke-width="2"/>' +
+        '<path d="M50 17 C74 17, 88 41, 88 64 C88 85, 72 96, 50 96 C28 96, 12 85, 12 64 C12 41, 26 17, 50 17 Z" fill="url(#' + rimId + ')"/>' +
+        // Soft toy-box glossy top highlight
+        '<ellipse cx="35" cy="31" rx="12.5" ry="7" transform="rotate(-24 35 31)" fill="rgba(255,255,255,0.48)"/>' +
+        '<circle cx="25" cy="41" r="3.2" fill="rgba(255,255,255,0.38)"/>' +
+        // Character front accessories (face window, wool hood, palette, lightning bolt, bow, sprout, crown)
+        (c.frontSvg || '') +
+        // Dynamic mood-driven facial expression!
+        buildFace(m, c.faceOpts) +
+        // Foreground overlays (Dongdong's iconic red round glasses, 闪电阿存's crackling electric arcs!)
+        (c.overlaySvg || '') +
       '</svg>'
     );
   }
@@ -317,11 +510,11 @@
       watermarkMain: 'EGGY PARTY POKER',
       watermarkSub: 'DONGDONG · SHANDIAN · ORIGINAL EGGIES',
       aiCast: [
-        { name: 'Dongdong羊', title: '软萌紧凶', avatar: 'E2' },
-        { name: '闪电狗', title: '疾风松凶', avatar: 'E3' },
+        { name: 'Dongdong羊', title: '小画家紧凶', avatar: 'E2' },
+        { name: '闪电阿存', title: '电光闪电狗', avatar: 'E3' },
         { name: '蛋小绿', title: '稳健元气', avatar: 'E4' },
         { name: '蛋小粉', title: '甜心跟注', avatar: 'E5' },
-        { name: '蛋小蓝', title: '冷静算牌', avatar: 'E6' },
+        { name: '蛋小蓝', title: '高冷算牌', avatar: 'E6' },
       ],
     },
     {
@@ -3833,11 +4026,47 @@
     setTimeout(function () { if (bubble.parentNode) bubble.parentNode.removeChild(bubble); }, 3500);
   }
 
+  function spawnShockwave(xPct, yPct) {
+    const sw = document.createElement('div');
+    sw.className = 'fx-shockwave';
+    sw.style.left = xPct + '%';
+    sw.style.top = yPct + '%';
+    elFxLayer.appendChild(sw);
+    setTimeout(function () { if (sw.parentNode) sw.parentNode.removeChild(sw); }, 780);
+  }
+
+  function spawnStreetRipple() {
+    const rp = document.createElement('div');
+    rp.className = 'fx-street-ripple';
+    elFxLayer.appendChild(rp);
+    setTimeout(function () { if (rp.parentNode) rp.parentNode.removeChild(rp); }, 800);
+  }
+
+  function spawnConfetti(xPct, yPct, count) {
+    const n = count || 22;
+    const palette = ['#ffd026', '#ff6b81', '#38bdf8', '#34d399', '#a855f7', '#ffffff'];
+    for (let i = 0; i < n; i++) {
+      const cf = document.createElement('div');
+      cf.className = 'fx-confetti';
+      cf.style.left = xPct + '%';
+      cf.style.top = yPct + '%';
+      const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.5;
+      const dist = 48 + Math.random() * 96;
+      cf.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+      cf.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 22) + 'px');
+      cf.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 720) + 'deg');
+      cf.style.background = palette[i % palette.length];
+      elFxLayer.appendChild(cf);
+      setTimeout(function () { if (cf.parentNode) cf.parentNode.removeChild(cf); }, 1200);
+    }
+  }
+
   function triggerAllInFlash(seatIndex, view) {
-    elPokerTable.classList.remove('allin-flash');
+    elPokerTable.classList.remove('allin-flash', 'table-shake');
     void elPokerTable.offsetWidth;
-    elPokerTable.classList.add('allin-flash');
+    elPokerTable.classList.add('allin-flash', 'table-shake');
     const pos = getVisualLayout(toVisualIndex(seatIndex, view), view.players.length);
+    spawnShockwave(pos.x, pos.y);
     spawnChipFlight(pos.x, pos.y, 50, 38, 7, 'chip-red');
     spawnToast(pos.x, pos.y - 6, '🔥 ALL-IN!', true);
   }
@@ -3846,8 +4075,12 @@
     const v = view || getViewState();
     const pos = getVisualLayout(toVisualIndex(seatIndex, v), v.players.length);
     if (actionType === 'allin') triggerAllInFlash(seatIndex, v);
-    else if (actionType === 'raise') spawnChipFlight(pos.x, pos.y, pos.bx, pos.by, 4, '');
-    else if (actionType === 'call' || actionType === 'blind') spawnChipFlight(pos.x, pos.y, pos.bx, pos.by, 2, 'chip-blue');
+    else if (actionType === 'raise') {
+      spawnShockwave(pos.x, pos.y);
+      spawnChipFlight(pos.x, pos.y, pos.bx, pos.by, 4, '');
+    } else if (actionType === 'call' || actionType === 'blind') {
+      spawnChipFlight(pos.x, pos.y, pos.bx, pos.by, 2, 'chip-blue');
+    }
   }
 
   function triggerWinCelebration(view) {
@@ -3855,11 +4088,12 @@
     v.players.forEach(function (p, idx) {
       if (p.wonAmount > 0) {
         const pos = getVisualLayout(toVisualIndex(idx, v), v.players.length);
-        spawnChipFlight(50, 38, pos.x, pos.y, 7, '');
+        spawnChipFlight(50, 38, pos.x, pos.y, 8, '');
         setTimeout(function () {
-          spawnSparkles(pos.x, pos.y, 18);
+          spawnSparkles(pos.x, pos.y, 20);
+          spawnConfetti(pos.x, pos.y, 24);
           spawnToast(pos.x, pos.y - 8, '+' + formatNum(p.wonAmount), false);
-        }, 280);
+        }, 260);
       }
     });
   }
@@ -4179,6 +4413,9 @@
         elCommunity.appendChild(slot);
       }
     }
+    if (view.communityCards.length > prevCommunityCount && view.communityCards.length >= 3) {
+      spawnStreetRipple();
+    }
     prevCommunityCount = view.communityCards.length;
 
     // Banner
@@ -4260,13 +4497,22 @@
       const showEggyMascot = activeSkin.isEggyTheme || Eggy.isEggyId(p.avatar);
       const eggyChar = showEggyMascot ? Eggy.resolveForPlayer(p, idx) : null;
 
+      // Determine live expressive Eggy mood & action reaction!
+      let eggyMood = 'idle';
+      let actAnimClass = '';
+      if (isWinner) eggyMood = 'win';
+      else if (p.folded) eggyMood = 'fold';
+      else if (isActive) eggyMood = 'thinking';
+      else if (p.lastActionType === 'allin') { eggyMood = 'allin'; actAnimClass = ' act-allin'; }
+      else if (p.lastActionType === 'raise') { eggyMood = 'raise'; actAnimClass = ' act-raise'; }
+      else if (p.lastActionType === 'call' || p.lastActionType === 'check') { eggyMood = 'happy'; actAnimClass = ' act-' + p.lastActionType; }
+
       if (!isMe && showEggyMascot && eggyChar && !p.out) {
         const eggyStage = document.createElement('div');
         eggyStage.className = 'seat-eggy-stage';
         const mascot = document.createElement('div');
-        mascot.className = 'eggy-mascot';
-        mascot.innerHTML = Eggy.renderSvg(eggyChar, 76);
-        // Place mascot on the inner side facing the table nicely
+        mascot.className = 'eggy-mascot' + actAnimClass;
+        mascot.innerHTML = Eggy.renderSvg(eggyChar, 82, eggyMood);
         if (pos.x > 55) {
           eggyStage.appendChild(cardsDiv);
           eggyStage.appendChild(mascot);
@@ -4292,7 +4538,7 @@
 
       const avatar = document.createElement('div');
       avatar.className = 'seat-avatar' + (showEggyMascot ? ' is-eggy' : '');
-      avatar.innerHTML = showEggyMascot && eggyChar ? Eggy.renderSvg(eggyChar, 34) : escapeHtml(p.avatar);
+      avatar.innerHTML = showEggyMascot && eggyChar ? Eggy.renderSvg(eggyChar, 36, eggyMood) : escapeHtml(p.avatar);
 
       const info = document.createElement('div');
       info.className = 'seat-info';
