@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>暗夜牌桌 · 皇家德州扑克</title>
+  <title>蛋仔德州扑克 · 第一视角沉浸牌桌</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="skin-tavern view-home">
+<body class="skin-eggy view-home">
   <!-- Ambient Floating Dust / Candlelight Motes -->
   <div id="ambient-motes" class="ambient-motes" aria-hidden="true"></div>
 
@@ -17,13 +17,18 @@
 
     <div class="home-container">
       <div class="home-hero">
-        <div class="home-emblem">
+        <div id="home-emblem" class="home-emblem">
           <span class="emblem-suit">♠</span>
-          <span class="emblem-ring"></span>
         </div>
-        <div class="home-eyebrow">FIRST-PERSON IMMERSIVE POKER</div>
-        <h1 class="home-title">暗夜酒馆 · 德州扑克</h1>
-        <p class="home-subtitle">第一视角落座牌桌，直面摇曳烛火与心理博弈 —— 选择与电脑 AI 磨练牌技，或开设私密房间邀好友异地开战。</p>
+        <div id="home-eyebrow" class="home-eyebrow">EGGY PARTY · FIRST-PERSON POKER</div>
+        <h1 id="home-title" class="home-title">蛋仔派对 · 德州扑克</h1>
+        <p class="home-subtitle">第一视角落座立体盲盒牌桌！与 Dongdong羊、闪电狗、蛋小黄、蛋小绿同桌博弈，或自己开房邀好友异地联机。</p>
+      </div>
+
+      <!-- Pick Your Own Eggy Character Right on Home Screen -->
+      <div class="home-eggy-picker">
+        <div class="eggy-picker-label">🥚 选择你的出战蛋仔形象（单机与线上联机通用）</div>
+        <div id="home-eggy-grid" class="eggy-picker-grid"></div>
       </div>
 
       <!-- Mode Selection Cards -->
@@ -273,17 +278,8 @@
               <input id="online-name" type="text" maxlength="12" placeholder="输入昵称" value="赌神小明" />
             </div>
             <div class="profile-avatar-group">
-              <label>酒馆角色头像</label>
-              <div id="avatar-picker" class="avatar-picker">
-                <button type="button" class="avatar-opt active" data-av="🐺">🐺</button>
-                <button type="button" class="avatar-opt" data-av="🦊">🦊</button>
-                <button type="button" class="avatar-opt" data-av="🐂">🐂</button>
-                <button type="button" class="avatar-opt" data-av="🦁">🦁</button>
-                <button type="button" class="avatar-opt" data-av="🐼">🐼</button>
-                <button type="button" class="avatar-opt" data-av="🎩">🎩</button>
-                <button type="button" class="avatar-opt" data-av="👑">👑</button>
-                <button type="button" class="avatar-opt" data-av="😎">😎</button>
-              </div>
+              <label>选择你的蛋仔角色</label>
+              <div id="avatar-picker" class="avatar-picker eggy-avatar-picker"></div>
             </div>
           </div>
 

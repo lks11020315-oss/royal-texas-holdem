@@ -1,18 +1,340 @@
+// === js/eggy.js ===
+(function (root) {
+  'use strict';
+
+  /**
+   * Handcrafted glossy SVG Eggy-style characters (蛋仔派对风格角色库)
+   * Short IDs (E1..E8) fit cleanly inside multiplayer avatar fields!
+   */
+  const EGGY_CHARACTERS = [
+    {
+      id: 'E1',
+      key: 'yellow',
+      name: '蛋小黄',
+      title: '元气原生蛋',
+      bodyTop: '#ffe96b',
+      bodyMid: '#ffd026',
+      bodyBot: '#f0a60c',
+      cheek: '#ff8da1',
+      accent: '#ff9800',
+      extraSvg:
+        // Iconic cute top hair curl
+        '<path d="M50 18 C46 8, 56 4, 59 11 C61 15, 55 18, 53 19" fill="none" stroke="#e59400" stroke-width="4" stroke-linecap="round"/>' +
+        '<path d="M50 18 C47 9, 55 6, 58 12" fill="none" stroke="#ffe96b" stroke-width="2" stroke-linecap="round"/>',
+      faceSvg:
+        '<ellipse cx="38" cy="54" rx="4.6" ry="5.4" fill="#231815"/>' +
+        '<ellipse cx="62" cy="54" rx="4.6" ry="5.4" fill="#231815"/>' +
+        '<circle cx="36.5" cy="51.8" r="1.8" fill="#ffffff"/>' +
+        '<circle cx="60.5" cy="51.8" r="1.8" fill="#ffffff"/>' +
+        '<ellipse cx="30" cy="61" rx="5.5" ry="3.2" fill="#ff7d95" opacity="0.58"/>' +
+        '<ellipse cx="70" cy="61" rx="5.5" ry="3.2" fill="#ff7d95" opacity="0.58"/>' +
+        '<path d="M44 62 Q50 68 56 62" fill="none" stroke="#3b2214" stroke-width="2.6" stroke-linecap="round"/>',
+    },
+    {
+      id: 'E2',
+      key: 'dongdong',
+      name: 'Dongdong羊',
+      title: '软萌人气王',
+      bodyTop: '#fffaf0',
+      bodyMid: '#f7efe2',
+      bodyBot: '#e3d5c1',
+      cheek: '#ff90a8',
+      accent: '#f472b6',
+      extraSvg:
+        // Fluffy wool cloud hood & floppy sheep ears!
+        '<g class="eggy-wool">' +
+          // Floppy sheep ears
+          '<ellipse cx="19" cy="48" rx="9" ry="14" transform="rotate(24 19 48)" fill="#f7efe2" stroke="#dcc9b0" stroke-width="2"/>' +
+          '<ellipse cx="19" cy="49" rx="5" ry="9" transform="rotate(24 19 49)" fill="#ffb8c8"/>' +
+          '<ellipse cx="81" cy="48" rx="9" ry="14" transform="rotate(-24 81 48)" fill="#f7efe2" stroke="#dcc9b0" stroke-width="2"/>' +
+          '<ellipse cx="81" cy="49" rx="5" ry="9" transform="rotate(-24 81 49)" fill="#ffb8c8"/>' +
+          // Fluffy cotton crown puffs
+          '<circle cx="34" cy="24" r="11" fill="#ffffff" stroke="#e8dcc8" stroke-width="1.6"/>' +
+          '<circle cx="50" cy="19" r="13" fill="#ffffff" stroke="#e8dcc8" stroke-width="1.6"/>' +
+          '<circle cx="66" cy="24" r="11" fill="#ffffff" stroke="#e8dcc8" stroke-width="1.6"/>' +
+          '<circle cx="24" cy="34" r="9" fill="#ffffff" stroke="#e8dcc8" stroke-width="1.4"/>' +
+          '<circle cx="76" cy="34" r="9" fill="#ffffff" stroke="#e8dcc8" stroke-width="1.4"/>' +
+          // Little pastel pink neckerchief
+          '<path d="M32 82 Q50 91 68 82 L62 93 Q50 97 38 93 Z" fill="#ff8fb1" stroke="#e06389" stroke-width="1.4"/>' +
+          '<circle cx="50" cy="88" r="3.5" fill="#ffe066"/>' +
+        '</g>',
+      faceSvg:
+        '<circle cx="39" cy="54" r="4.2" fill="#3a2822"/>' +
+        '<circle cx="61" cy="54" r="4.2" fill="#3a2822"/>' +
+        '<circle cx="37.6" cy="52.4" r="1.5" fill="#ffffff"/>' +
+        '<circle cx="59.6" cy="52.4" r="1.5" fill="#ffffff"/>' +
+        '<ellipse cx="30" cy="60.5" rx="6" ry="3.5" fill="#ff85a2" opacity="0.65"/>' +
+        '<ellipse cx="70" cy="60.5" rx="6" ry="3.5" fill="#ff85a2" opacity="0.65"/>' +
+        // Cute 'w' sheep mouth + tiny pink nose
+        '<ellipse cx="50" cy="58.5" rx="2.6" ry="1.8" fill="#ff8ca6"/>' +
+        '<path d="M44 62 Q47 65.5 50 62 Q53 65.5 56 62" fill="none" stroke="#4a3128" stroke-width="2.2" stroke-linecap="round"/>',
+    },
+    {
+      id: 'E3',
+      key: 'shandian',
+      name: '闪电狗',
+      title: '疾风神犬',
+      bodyTop: '#ffd178',
+      bodyMid: '#f2a944',
+      bodyBot: '#cc7a1b',
+      cheek: '#ff8078',
+      accent: '#facc15',
+      extraSvg:
+        // Perky Shiba / Dog ears + white snout mask + glowing lightning bolt + red bandana!
+        '<g>' +
+          '<polygon points="24,36 18,12 40,22" fill="#e5932c" stroke="#9e5a0c" stroke-width="2" stroke-linejoin="round"/>' +
+          '<polygon points="25,31 22,17 35,24" fill="#ffe7be"/>' +
+          '<polygon points="76,36 82,12 60,22" fill="#e5932c" stroke="#9e5a0c" stroke-width="2" stroke-linejoin="round"/>' +
+          '<polygon points="75,31 78,17 65,24" fill="#ffe7be"/>' +
+          // Cream lower face patch
+          '<ellipse cx="50" cy="64" rx="23" ry="15" fill="#fff4de" opacity="0.95"/>' +
+          // Glowing Lightning Bolt on forehead!
+          '<polygon points="52,24 44,37 50,37 47,47 57,34 51,34" fill="#fff24d" stroke="#d97706" stroke-width="1.3" stroke-linejoin="round"/>' +
+          // Cool red speed scarf
+          '<path d="M27 80 Q50 90 73 80 L70 90 Q50 98 30 90 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>' +
+          '<polygon points="62,86 78,94 69,98 58,90" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>' +
+        '</g>',
+      faceSvg:
+        // Determined cool eyebrows + bright eyes
+        '<path d="M33 48 L43 50" stroke="#4a280a" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M67 48 L57 50" stroke="#4a280a" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="38.5" cy="55" r="4.3" fill="#1f1612"/>' +
+        '<circle cx="61.5" cy="55" r="4.3" fill="#1f1612"/>' +
+        '<circle cx="37" cy="53.3" r="1.6" fill="#ffffff"/>' +
+        '<circle cx="60" cy="53.3" r="1.6" fill="#ffffff"/>' +
+        '<ellipse cx="50" cy="60.5" rx="3.8" ry="2.6" fill="#2c1810"/>' +
+        '<path d="M44 65 Q50 70 56 65" fill="none" stroke="#3b2010" stroke-width="2.4" stroke-linecap="round"/>',
+    },
+    {
+      id: 'E4',
+      key: 'green',
+      name: '蛋小绿',
+      title: '清新原生蛋',
+      bodyTop: '#a3f78b',
+      bodyMid: '#58d66b',
+      bodyBot: '#29a64a',
+      cheek: '#ff8da6',
+      accent: '#34d399',
+      extraSvg:
+        // Adorable twin sprout leaf on head!
+        '<path d="M50 20 Q50 10 43 7" fill="none" stroke="#1f8c3d" stroke-width="3" stroke-linecap="round"/>' +
+        '<ellipse cx="39" cy="8" rx="7" ry="4" transform="rotate(-24 39 8)" fill="#7df268" stroke="#1f8c3d" stroke-width="1.6"/>' +
+        '<ellipse cx="59" cy="9" rx="6.5" ry="3.8" transform="rotate(24 59 9)" fill="#7df268" stroke="#1f8c3d" stroke-width="1.6"/>',
+      faceSvg:
+        '<circle cx="38" cy="54" r="4.5" fill="#1d241c"/>' +
+        '<path d="M57 54 Q62 49 67 54" fill="none" stroke="#1d241c" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="36.5" cy="52" r="1.7" fill="#ffffff"/>' +
+        '<ellipse cx="29" cy="60.5" rx="5.2" ry="3" fill="#ff7f9b" opacity="0.58"/>' +
+        '<ellipse cx="71" cy="60.5" rx="5.2" ry="3" fill="#ff7f9b" opacity="0.58"/>' +
+        '<path d="M44 62 Q50 69 56 62" fill="none" stroke="#1d361d" stroke-width="2.5" stroke-linecap="round"/>',
+    },
+    {
+      id: 'E5',
+      key: 'pink',
+      name: '蛋小粉',
+      title: '甜心原生蛋',
+      bodyTop: '#ffc4dc',
+      bodyMid: '#ff8db8',
+      bodyBot: '#e35d93',
+      cheek: '#ff5286',
+      accent: '#f472b6',
+      extraSvg:
+        // Cute pastel ribbon bow on top!
+        '<g transform="translate(50 18)">' +
+          '<ellipse cx="-10" cy="-2" rx="9" ry="5.5" transform="rotate(-18 -10 -2)" fill="#fff0f6" stroke="#e35d93" stroke-width="1.8"/>' +
+          '<ellipse cx="10" cy="-2" rx="9" ry="5.5" transform="rotate(18 10 -2)" fill="#fff0f6" stroke="#e35d93" stroke-width="1.8"/>' +
+          '<circle cx="0" cy="-1" r="4" fill="#ffe066" stroke="#e35d93" stroke-width="1.4"/>' +
+        '</g>',
+      faceSvg:
+        '<ellipse cx="38" cy="54" rx="4.7" ry="5.5" fill="#2b1620"/>' +
+        '<ellipse cx="62" cy="54" rx="4.7" ry="5.5" fill="#2b1620"/>' +
+        '<circle cx="36.4" cy="51.6" r="2" fill="#ffffff"/>' +
+        '<circle cx="60.4" cy="51.6" r="2" fill="#ffffff"/>' +
+        '<circle cx="39.5" cy="55.8" r="1" fill="#ffffff"/>' +
+        '<circle cx="63.5" cy="55.8" r="1" fill="#ffffff"/>' +
+        '<ellipse cx="29" cy="61" rx="5.8" ry="3.4" fill="#ff4d84" opacity="0.48"/>' +
+        '<ellipse cx="71" cy="61" rx="5.8" ry="3.4" fill="#ff4d84" opacity="0.48"/>' +
+        '<path d="M45 62 Q50 67 55 62" fill="none" stroke="#4a1c31" stroke-width="2.4" stroke-linecap="round"/>',
+    },
+    {
+      id: 'E6',
+      key: 'blue',
+      name: '蛋小蓝',
+      title: '冷静原生蛋',
+      bodyTop: '#9be2ff',
+      bodyMid: '#4fb8f7',
+      bodyBot: '#2182d6',
+      cheek: '#ff8da6',
+      accent: '#38bdf8',
+      extraSvg:
+        // Cute sky star pin + sporty cap brim
+        '<path d="M27 33 Q50 18 73 33 Q50 28 27 33 Z" fill="#1e56a0" stroke="#93c5fd" stroke-width="1.5"/>' +
+        '<polygon points="50,14 52,19 58,19 53,22 55,27 50,24 45,27 47,22 42,19 48,19" fill="#ffe066" stroke="#b45309" stroke-width="1"/>',
+      faceSvg:
+        '<rect x="33" y="49" width="11" height="8" rx="4" fill="#132033"/>' +
+        '<rect x="56" y="49" width="11" height="8" rx="4" fill="#132033"/>' +
+        '<circle cx="37" cy="51.5" r="1.7" fill="#ffffff"/>' +
+        '<circle cx="60" cy="51.5" r="1.7" fill="#ffffff"/>' +
+        '<ellipse cx="29" cy="61" rx="5" ry="2.8" fill="#ff8da6" opacity="0.48"/>' +
+        '<ellipse cx="71" cy="61" rx="5" ry="2.8" fill="#ff8da6" opacity="0.48"/>' +
+        '<path d="M44 63 Q51 66 57 61" fill="none" stroke="#132a47" stroke-width="2.5" stroke-linecap="round"/>',
+    },
+    {
+      id: 'E7',
+      key: 'black',
+      name: '蛋小黑',
+      title: '暗黑大佬蛋',
+      bodyTop: '#5b6375',
+      bodyMid: '#2c313d',
+      bodyBot: '#14171f',
+      cheek: '#f472b6',
+      accent: '#a855f7',
+      extraSvg:
+        // Shiny mini golden crown!
+        '<polygon points="37,24 40,10 47,17 50,8 53,17 60,10 63,24" fill="#ffd43b" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<circle cx="50" cy="17" r="2.2" fill="#ef4444"/>',
+      faceSvg:
+        // Glowing golden-cyan mischievous eyes
+        '<ellipse cx="38" cy="54" rx="5" ry="4.5" fill="#ffe066"/>' +
+        '<ellipse cx="62" cy="54" rx="5" ry="4.5" fill="#ffe066"/>' +
+        '<circle cx="38" cy="54" r="2.2" fill="#1a1410"/>' +
+        '<circle cx="62" cy="54" r="2.2" fill="#1a1410"/>' +
+        '<path d="M43 63 Q50 68 58 62" fill="none" stroke="#ffe066" stroke-width="2.4" stroke-linecap="round"/>',
+    },
+    {
+      id: 'E8',
+      key: 'panda',
+      name: '熊猫蛋仔',
+      title: '国宝萌蛋',
+      bodyTop: '#ffffff',
+      bodyMid: '#f3f4f6',
+      bodyBot: '#d1d5db',
+      cheek: '#ff8da6',
+      accent: '#10b981',
+      extraSvg:
+        '<circle cx="27" cy="24" r="9.5" fill="#1f2937"/>' +
+        '<circle cx="73" cy="24" r="9.5" fill="#1f2937"/>' +
+        // Bamboo leaf
+        '<ellipse cx="75" cy="14" rx="7" ry="3.5" transform="rotate(-25 75 14)" fill="#22c55e" stroke="#15803d" stroke-width="1.2"/>',
+      faceSvg:
+        '<ellipse cx="37" cy="54" rx="8" ry="6.5" transform="rotate(-14 37 54)" fill="#1f2937"/>' +
+        '<ellipse cx="63" cy="54" rx="8" ry="6.5" transform="rotate(14 63 54)" fill="#1f2937"/>' +
+        '<circle cx="38" cy="53" r="2.4" fill="#ffffff"/>' +
+        '<circle cx="62" cy="53" r="2.4" fill="#ffffff"/>' +
+        '<ellipse cx="50" cy="59" rx="3.2" ry="2.2" fill="#1f2937"/>' +
+        '<path d="M44 63 Q50 67.5 56 63" fill="none" stroke="#1f2937" stroke-width="2.3" stroke-linecap="round"/>',
+    },
+  ];
+
+  const BY_ID = Object.create(null);
+  EGGY_CHARACTERS.forEach(function (c) { BY_ID[c.id] = c; });
+
+  function getById(id) {
+    return BY_ID[id] || null;
+  }
+
+  function isEggyId(val) {
+    return !!(val && BY_ID[val]);
+  }
+
+  /**
+   * Resolve any player (local or online) to an Eggy character definition when in Eggy skin
+   */
+  function resolveForPlayer(player, seatIndex) {
+    if (player && isEggyId(player.avatar)) {
+      return BY_ID[player.avatar];
+    }
+    // Map seats deterministically to popular Eggy cast!
+    const defaultOrder = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8'];
+    return BY_ID[defaultOrder[seatIndex % defaultOrder.length]];
+  }
+
+  let uidSeq = 0;
+
+  /**
+   * Render a crisp, glossy, adorable SVG Eggy character!
+   */
+  function renderSvg(charOrId, sizePx) {
+    const c = typeof charOrId === 'string' ? (BY_ID[charOrId] || EGGY_CHARACTERS[0]) : (charOrId || EGGY_CHARACTERS[0]);
+    const sz = sizePx || 72;
+    const gid = 'eg_' + c.key + '_' + (++uidSeq);
+
+    return (
+      '<svg class="eggy-svg" viewBox="0 0 100 108" width="' + sz + '" height="' + Math.round(sz * 1.08) + '" aria-label="' + c.name + '">' +
+        '<defs>' +
+          '<radialGradient id="' + gid + '" cx="36%" cy="28%" r="72%">' +
+            '<stop offset="0%" stop-color="' + c.bodyTop + '"/>' +
+            '<stop offset="58%" stop-color="' + c.bodyMid + '"/>' +
+            '<stop offset="100%" stop-color="' + c.bodyBot + '"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        // Soft ground shadow
+        '<ellipse cx="50" cy="100" rx="28" ry="6" fill="rgba(0,0,0,0.32)"/>' +
+        // Cute stubby feet
+        '<ellipse cx="36" cy="95" rx="9" ry="6" fill="' + c.bodyBot + '" stroke="rgba(0,0,0,0.2)" stroke-width="1.5"/>' +
+        '<ellipse cx="64" cy="95" rx="9" ry="6" fill="' + c.bodyBot + '" stroke="rgba(0,0,0,0.2)" stroke-width="1.5"/>' +
+        // Cute stubby arms waving
+        '<ellipse class="eggy-arm-l" cx="15" cy="64" rx="8.5" ry="6.5" transform="rotate(-24 15 64)" fill="' + c.bodyMid + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
+        '<ellipse class="eggy-arm-r" cx="85" cy="64" rx="8.5" ry="6.5" transform="rotate(24 85 64)" fill="' + c.bodyMid + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
+        // Iconic squishy glossy egg silhouette
+        '<path d="M50 18 C73 18, 86 42, 86 64 C86 84, 71 95, 50 95 C29 95, 14 84, 14 64 C14 42, 27 18, 50 18 Z" fill="url(#' + gid + ')" stroke="rgba(0,0,0,0.2)" stroke-width="2"/>' +
+        // Toy-like glossy specular highlight
+        '<ellipse cx="36" cy="34" rx="11" ry="6.5" transform="rotate(-26 36 34)" fill="rgba(255,255,255,0.45)"/>' +
+        '<circle cx="27" cy="43" r="3" fill="rgba(255,255,255,0.38)"/>' +
+        // Character-specific accessories (hood, ears, lightning bolt, bow, sprout, crown)
+        c.extraSvg +
+        // Character-specific expressive face
+        c.faceSvg +
+      '</svg>'
+    );
+  }
+
+  root.Holdem = root.Holdem || {};
+  root.Holdem.Eggy = {
+    LIST: EGGY_CHARACTERS,
+    getById: getById,
+    isEggyId: isEggyId,
+    resolveForPlayer: resolveForPlayer,
+    renderSvg: renderSvg,
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
 // === js/skins.js ===
 (function (root) {
   'use strict';
 
   const SKINS = [
     {
+      id: 'eggy',
+      name: '蛋仔派对',
+      en: 'EGGY PARTY TABLE',
+      tag: '人气盲盒风',
+      isEggyTheme: true,
+      desc: 'Dongdong羊、闪电狗、蛋小黄、蛋小绿齐聚盲盒圆桌！每个座位坐着会蹦跳的立体蛋仔',
+      previewGradient: 'linear-gradient(135deg, #fbbf24 0%, #fb7185 52%, #38bdf8 100%)',
+      accent: '#ffd026',
+      watermarkMain: 'EGGY PARTY POKER',
+      watermarkSub: 'DONGDONG · SHANDIAN · ORIGINAL EGGIES',
+      aiCast: [
+        { name: 'Dongdong羊', title: '软萌紧凶', avatar: 'E2' },
+        { name: '闪电狗', title: '疾风松凶', avatar: 'E3' },
+        { name: '蛋小绿', title: '稳健元气', avatar: 'E4' },
+        { name: '蛋小粉', title: '甜心跟注', avatar: 'E5' },
+        { name: '蛋小蓝', title: '冷静算牌', avatar: 'E6' },
+      ],
+    },
+    {
       id: 'tavern',
       name: '暗夜酒馆',
       en: "LIAR'S TAVERN",
       tag: '骗子酒馆风',
-      desc: '摇曳烛火、斑驳橡木圆桌与复古塔罗牌背，沉浸式暗黑酒馆对赌氛围',
+      isEggyTheme: false,
+      desc: '摇曳烛火、斑驳橡木圆桌与复古塔罗牌背，沉浸式暗黑酒馆心理对赌',
       previewGradient: 'linear-gradient(135deg, #2d1810 0%, #5c2a18 45%, #1a0f0a 100%)',
       accent: '#f59e0b',
       watermarkMain: "LIAR'S TAVERN",
-      watermarkSub: 'NO-LIMIT HOLD\'EM · EST. 1924',
+      watermarkSub: "NO-LIMIT HOLD'EM · EST. 1924",
       aiCast: [
         { name: '疤面孤狼', title: '冷血紧凶', avatar: '🐺' },
         { name: '红桃狐狸', title: '魅影诈唬', avatar: '🦊' },
@@ -26,6 +348,7 @@
       name: '午夜赌场',
       en: 'MONTE CARLO NOIR',
       tag: '经典豪赌',
+      isEggyTheme: false,
       desc: '祖母绿丝绒桌布、胡桃木描金护栏与顶灯聚光，还原摩纳哥贵宾厅',
       previewGradient: 'linear-gradient(135deg, #0d4a2d 0%, #197448 50%, #071e14 100%)',
       accent: '#e6b84c',
@@ -40,32 +363,15 @@
       ],
     },
     {
-      id: 'crimson',
-      name: '绯红密室',
-      en: 'CRIMSON SYNDICATE',
-      tag: '教父暗室',
-      desc: '深绯红天鹅绒桌面与黑金纹饰，浓烈雪茄暗室与高额生死局张力',
-      previewGradient: 'linear-gradient(135deg, #5e111d 0%, #8e1b2c 48%, #21070b 100%)',
-      accent: '#fb7185',
-      watermarkMain: 'CRIMSON CLUB',
-      watermarkSub: 'HIGH STAKES UNDERGROUND',
-      aiCast: [
-        { name: '黑手党教父', title: '铁腕控场', avatar: '🦁' },
-        { name: '绯红玫瑰', title: '致命诱惑', avatar: '🌹' },
-        { name: '雪茄屠夫', title: '疯狂施压', avatar: '🐗' },
-        { name: '白手套', title: '冷静收割', avatar: '🎭' },
-        { name: '红心皇后', title: '心理大师', avatar: '👑' },
-      ],
-    },
-    {
       id: 'cyber',
       name: '霓虹夜城',
       en: 'NEON TOKYO 2099',
       tag: '赛博朋克',
+      isEggyTheme: false,
       desc: '黑曜石科技桌台、赛博青紫流光灯带与全息芯片卡背，未来地下牌局',
       previewGradient: 'linear-gradient(135deg, #121536 0%, #2a1859 50%, #091b2e 100%)',
       accent: '#38bdf8',
-      watermarkMain: 'CYBER HOLD\'EM',
+      watermarkMain: "CYBER HOLD'EM",
       watermarkSub: 'NIGHT CITY PROTOCOL // 2099',
       aiCast: [
         { name: '零号黑客', title: '算法鲨鱼', avatar: '🤖' },
@@ -3051,6 +3357,7 @@
 (function () {
   'use strict';
 
+  const Eggy = window.Holdem.Eggy;
   const Skins = window.Holdem.Skins;
   const Evaluator = window.Holdem.Evaluator;
   const Engine = window.Holdem.Engine;
@@ -3112,7 +3419,7 @@
   let onlineState = null;
   let mpClient = null;
   let selectedTransport = 'ws';
-  let selectedAvatar = '🐺';
+  let selectedAvatar = loadSavedAvatar();
   let chatMessages = [];
 
   let aiTimer = null;
@@ -3165,10 +3472,25 @@
 
   function loadSavedSkin() {
     try {
-      const saved = localStorage.getItem('holdem_skin');
+      const saved = localStorage.getItem('holdem_skin_v2');
       if (saved && Skins.get(saved)) return saved;
     } catch (e) {}
-    return 'tavern';
+    return 'eggy';
+  }
+
+  function loadSavedAvatar() {
+    try {
+      const saved = localStorage.getItem('holdem_eggy_avatar');
+      if (saved && Eggy.isEggyId(saved)) return saved;
+    } catch (e) {}
+    return 'E1';
+  }
+
+  function renderAvatarHtml(avatarVal, sizePx) {
+    if (Eggy.isEggyId(avatarVal)) {
+      return Eggy.renderSvg(avatarVal, sizePx || 34);
+    }
+    return escapeHtml(avatarVal || '😎');
   }
 
   function isOnline() {
@@ -3221,11 +3543,88 @@
     });
   }
 
-  // ===== Skin System (Liar's Bar Tavern / Noir / Crimson / Cyber) =====
+  // ===== Eggy Character Picker (Home + Online Lobby) =====
+  function selectPlayerEggy(eggyId) {
+    if (!Eggy.isEggyId(eggyId)) return;
+    selectedAvatar = eggyId;
+    try { localStorage.setItem('holdem_eggy_avatar', eggyId); } catch (e) {}
+    const emblem = document.getElementById('home-emblem');
+    if (emblem) {
+      emblem.innerHTML = Eggy.renderSvg(eggyId, 52);
+    }
+    renderEggyPickers();
+    if (engine) {
+      applySkinToLocalAI(Skins.get(currentSkinId));
+      if (currentView === 'game') render();
+    }
+  }
+
+  function renderEggyPickers() {
+    const homeGrid = document.getElementById('home-eggy-grid');
+    if (homeGrid) {
+      homeGrid.innerHTML = '';
+      Eggy.LIST.forEach(function (ch) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'eggy-pick-btn' + (ch.id === selectedAvatar ? ' active' : '');
+        btn.innerHTML = Eggy.renderSvg(ch, 46) + '<span>' + ch.name + '</span>';
+        btn.onclick = function () {
+          selectPlayerEggy(ch.id);
+          Sound.playChip();
+        };
+        homeGrid.appendChild(btn);
+      });
+    }
+
+    const onlinePicker = document.getElementById('avatar-picker');
+    if (onlinePicker) {
+      onlinePicker.innerHTML = '';
+      Eggy.LIST.forEach(function (ch) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'avatar-opt' + (ch.id === selectedAvatar ? ' active' : '');
+        btn.title = ch.name;
+        btn.innerHTML = Eggy.renderSvg(ch, 34);
+        btn.onclick = function () {
+          selectPlayerEggy(ch.id);
+          Sound.playChip();
+        };
+        onlinePicker.appendChild(btn);
+      });
+    }
+  }
+
+  // ===== Skin System (Eggy Party / Liar's Tavern / Noir / Cyber) =====
   function applySkinToLocalAI(skin) {
     if (!engine || !skin || !skin.aiCast) return;
+    // Update human avatar & name in Eggy theme
+    const myEggy = Eggy.getById(selectedAvatar);
+    if (skin.isEggyTheme && myEggy) {
+      engine.players[0].avatar = myEggy.id;
+      engine.players[0].title = myEggy.name;
+    } else {
+      engine.players[0].avatar = selectedAvatar;
+      engine.players[0].title = '玩家';
+    }
+
+    // Build non-duplicate Eggy cast if user picked one of the AI's Eggies!
+    let castList = skin.aiCast;
+    if (skin.isEggyTheme) {
+      const others = Eggy.LIST.filter(function (c) { return c.id !== selectedAvatar; });
+      const titles = ['软萌紧凶', '疾风松凶', '稳健元气', '甜心跟注', '冷静算牌', '暗黑大佬', '国宝萌蛋'];
+      // Prioritize Dongdong羊 & 闪电狗 & 蛋小绿 & 蛋小黄 first
+      const preferredIds = ['E2', 'E3', 'E4', 'E1', 'E5', 'E6', 'E7', 'E8'];
+      const sortedOthers = preferredIds
+        .filter(function (id) { return id !== selectedAvatar; })
+        .map(function (id) { return Eggy.getById(id); })
+        .filter(Boolean);
+      castList = sortedOthers.map(function (c, i) {
+        return { name: c.name, title: titles[i % titles.length], avatar: c.id };
+      });
+    }
+
     for (let i = 1; i < engine.players.length; i++) {
-      const cast = skin.aiCast[(i - 1) % skin.aiCast.length];
+      const cast = castList[(i - 1) % castList.length];
       engine.players[i].name = cast.name;
       engine.players[i].title = cast.title;
       engine.players[i].avatar = cast.avatar;
@@ -3235,7 +3634,7 @@
   function applySkin(skinId) {
     const skin = Skins.get(skinId);
     currentSkinId = skin.id;
-    try { localStorage.setItem('holdem_skin', skin.id); } catch (e) {}
+    try { localStorage.setItem('holdem_skin_v2', skin.id); } catch (e) {}
 
     Skins.LIST.forEach(function (s) {
       document.body.classList.remove('skin-' + s.id);
@@ -3246,6 +3645,11 @@
     elBrandSub.textContent = skin.en;
     elWmMain.textContent = skin.watermarkMain;
     elWmSub.textContent = skin.watermarkSub;
+
+    const homeTitle = document.getElementById('home-title');
+    const homeEyebrow = document.getElementById('home-eyebrow');
+    if (homeTitle) homeTitle.textContent = skin.name + ' · 德州扑克';
+    if (homeEyebrow) homeEyebrow.textContent = skin.en + ' · FIRST-PERSON POKER';
 
     const homeDesc = document.getElementById('home-skin-desc');
     if (homeDesc) homeDesc.textContent = skin.name + '：' + skin.desc;
@@ -3266,10 +3670,13 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'skin-card' + (skin.id === currentSkinId ? ' active' : '');
+      const previewRight = skin.isEggyTheme
+        ? '<span>🐑⚡</span>'
+        : '<span>' + skin.aiCast[0].avatar + skin.aiCast[1].avatar + '</span>';
       btn.innerHTML =
         '<div class="skin-swatch" style="background:' + skin.previewGradient + ';">' +
           '<span>' + skin.en + '</span>' +
-          '<span>' + skin.aiCast[0].avatar + skin.aiCast[1].avatar + '</span>' +
+          previewRight +
         '</div>' +
         '<div class="skin-card-name">' +
           '<span>' + skin.name + '</span>' +
@@ -3691,10 +4098,10 @@
 
       item.innerHTML =
         '<div class="roster-left">' +
-          '<span class="roster-av">' + p.avatar + '</span>' +
+          '<span class="roster-av">' + renderAvatarHtml(p.avatar, 32) + '</span>' +
           '<div>' +
-            '<div class="roster-name">' + p.name + (p.uid === onlineState.myUid ? ' (你)' : '') + '</div>' +
-            '<div class="roster-meta">' + onlineDot + p.title + '</div>' +
+            '<div class="roster-name">' + escapeHtml(p.name) + (p.uid === onlineState.myUid ? ' (你)' : '') + '</div>' +
+            '<div class="roster-meta">' + onlineDot + escapeHtml(p.title) + '</div>' +
           '</div>' +
         '</div>' +
         rightHtml;
@@ -3812,7 +4219,7 @@
       seat.style.left = pos.x + '%';
       seat.style.top = pos.y + '%';
 
-      // Hole Cards
+      // Hole Cards + Seated 3D Animated Eggy Character!
       const cardsDiv = document.createElement('div');
       cardsDiv.className = 'seat-cards';
       const showFace =
@@ -3848,7 +4255,29 @@
           })
         );
       });
-      seat.appendChild(cardsDiv);
+
+      const activeSkin = Skins.get(currentSkinId);
+      const showEggyMascot = activeSkin.isEggyTheme || Eggy.isEggyId(p.avatar);
+      const eggyChar = showEggyMascot ? Eggy.resolveForPlayer(p, idx) : null;
+
+      if (!isMe && showEggyMascot && eggyChar && !p.out) {
+        const eggyStage = document.createElement('div');
+        eggyStage.className = 'seat-eggy-stage';
+        const mascot = document.createElement('div');
+        mascot.className = 'eggy-mascot';
+        mascot.innerHTML = Eggy.renderSvg(eggyChar, 76);
+        // Place mascot on the inner side facing the table nicely
+        if (pos.x > 55) {
+          eggyStage.appendChild(cardsDiv);
+          eggyStage.appendChild(mascot);
+        } else {
+          eggyStage.appendChild(mascot);
+          eggyStage.appendChild(cardsDiv);
+        }
+        seat.appendChild(eggyStage);
+      } else {
+        seat.appendChild(cardsDiv);
+      }
 
       // Player Pod + Action Tag
       const pod = document.createElement('div');
@@ -3862,8 +4291,8 @@
       pod.appendChild(badges);
 
       const avatar = document.createElement('div');
-      avatar.className = 'seat-avatar';
-      avatar.textContent = p.avatar;
+      avatar.className = 'seat-avatar' + (showEggyMascot ? ' is-eggy' : '');
+      avatar.innerHTML = showEggyMascot && eggyChar ? Eggy.renderSvg(eggyChar, 34) : escapeHtml(p.avatar);
 
       const info = document.createElement('div');
       info.className = 'seat-info';
@@ -3966,7 +4395,7 @@
     chatMessages.forEach(function (m) {
       const div = document.createElement('div');
       div.className = 'chat-msg';
-      div.innerHTML = '<strong>' + m.avatar + ' ' + m.sender + ':</strong>' + escapeHtml(m.text);
+      div.innerHTML = '<strong>' + (Eggy.isEggyId(m.avatar) ? '🥚' : escapeHtml(m.avatar)) + ' ' + escapeHtml(m.sender) + ':</strong>' + escapeHtml(m.text);
       elChatList.appendChild(div);
     });
     elChatList.scrollTop = elChatList.scrollHeight;
@@ -4530,14 +4959,8 @@
       if (e.key === 'Enter') sendChatFromInput();
     });
 
-    // Online Lobby Modal Controls
-    document.querySelectorAll('.avatar-opt').forEach(function (btn) {
-      btn.onclick = function () {
-        document.querySelectorAll('.avatar-opt').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        selectedAvatar = btn.getAttribute('data-av');
-      };
-    });
+    // Online Lobby Modal Controls (Eggy avatar picker is bound dynamically in renderEggyPickers)
+    renderEggyPickers();
 
     const tabWs = document.getElementById('tab-ws');
     const tabP2p = document.getElementById('tab-p2p');
@@ -4759,6 +5182,7 @@
   renderHandRankingsModal();
   initMultiplayerClient();
   bindEvents();
+  selectPlayerEggy(selectedAvatar);
   applySkin(currentSkinId);
   // Support ?autostart=1 purely for automated screenshot verification
   if (new URLSearchParams(window.location.search).get('autostart') === '1') {

@@ -31,6 +31,7 @@ ALLOWED_STATIC = {
     "/index.html": "index.html",
     "/styles.css": "styles.css",
     "/game.js": "game.js",
+    "/js/eggy.js": "js/eggy.js",
     "/js/skins.js": "js/skins.js",
     "/js/evaluator.js": "js/evaluator.js",
     "/js/ai.js": "js/ai.js",
