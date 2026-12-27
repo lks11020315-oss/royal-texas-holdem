@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>皇家名流 · 3D 真人第一视角德州扑克</title>
+  <title>皇家红颜 · 3D 真人第一视角德州扑克</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="skin-vip3d view-home">
@@ -14,6 +14,7 @@
   <section id="home-screen" class="home-screen">
     <div class="home-spotlight"></div>
     <div class="home-vignette"></div>
+    <button id="btn-home-bgm" class="home-bgm-btn active" title="开关皇家爵士背景音乐">🎵 爵士BGM · 开</button>
 
     <div class="home-container">
       <div class="home-hero">
@@ -87,15 +88,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Liar's Bar Style Theme / Skin Picker -->
-      <div class="home-skins-section">
-        <div class="home-skins-header">
-          <span class="skins-title">🎨 选择牌桌与酒馆皮肤（游戏内也可随时切换）</span>
-          <span id="home-skin-desc" class="skins-active-desc"></span>
-        </div>
-        <div id="home-skin-grid" class="skin-grid"></div>
-      </div>
     </div>
   </section>
 
@@ -107,8 +99,8 @@
         <button id="btn-back-home" class="icon-btn home-back-btn" title="返回模式选择大厅">🏠 大厅</button>
         <span class="brand-icon">♠</span>
         <div class="brand-text">
-          <h1 id="brand-title">暗夜酒馆 · 德州扑克</h1>
-          <span id="brand-sub" class="brand-sub">LIAR'S TAVERN</span>
+          <h1 id="brand-title">皇家红颜 · 德州扑克</h1>
+          <span id="brand-sub" class="brand-sub">CASINO ROYALE 3D</span>
         </div>
       </div>
 
@@ -127,11 +119,11 @@
       </div>
 
       <div class="top-actions">
-        <button id="btn-skin" class="icon-btn skin-btn" title="切换牌桌皮肤">🎨 皮肤</button>
         <button id="btn-online" class="icon-btn online-btn" title="线上联机房间">🌐 线上联机</button>
         <button id="btn-chat" class="icon-btn hidden" title="牌桌实时聊天">💬 聊天</button>
         <button id="btn-advisor" class="icon-btn advisor-toggle active" title="开启/隐藏顶尖AI策略提示 (H)">🧠 AI提示</button>
         <button id="btn-peek" class="icon-btn" title="单机明牌练习模式">👁️ 暗牌</button>
+        <button id="btn-bgm" class="icon-btn bgm-btn active" title="开关皇家爵士背景音乐">🎵 音乐</button>
         <button id="btn-sound" class="icon-btn" title="开关音效">🔊 音效</button>
         <button id="btn-log" class="icon-btn" title="牌局记录">📜 记录</button>
         <button id="btn-ranks" class="icon-btn" title="牌型说明">🃏 牌型</button>
@@ -263,19 +255,6 @@
 
       <div id="action-controls" class="action-controls"></div>
     </footer>
-  </div>
-
-  <!-- Skin Switcher Modal (In-Game) -->
-  <div id="modal-skins" class="modal-backdrop hidden">
-    <div class="modal-card modal-wide">
-      <div class="modal-header">
-        <h2>🎨 切换酒馆与牌桌皮肤</h2>
-        <button class="close-x" data-close="modal-skins">✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="modal-skin-grid" class="skin-grid skin-grid-modal"></div>
-      </div>
-    </div>
   </div>
 
   <!-- Online Multiplayer Lobby Modal -->

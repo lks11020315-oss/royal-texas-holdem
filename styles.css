@@ -1,28 +1,5 @@
-/* ========== THEME / SKIN TOKENS ========== */
-:root {
-  --bg-deep: #0b0705;
-  --bg-radial: #24150d;
-  --lamp-color: rgba(255, 178, 76, 0.24);
-  --felt-light: #4a3520;
-  --felt-mid: #2f2114;
-  --felt-dark: #19110a;
-  --rail-light: #5c331c;
-  --rail-dark: #25130a;
-  --rail-border: rgba(245, 176, 75, 0.48);
-  --gold: #e6b84c;
-  --gold-bright: #ffe08a;
-  --gold-dim: rgba(230, 184, 76, 0.36);
-  --card-back-1: #3b1c14;
-  --card-back-2: #1a0b07;
-  --card-back-stripe: rgba(245, 185, 85, 0.22);
-  --card-back-icon: '⚜';
-  --text-main: #f6f2eb;
-  --text-muted: #b1a394;
-  --panel-bg: rgba(18, 13, 10, 0.90);
-  --panel-border: rgba(255, 224, 178, 0.14);
-}
-
-/* Skin 0 (Default): 皇家名流 (Casino Royale 3D Realistic VIP) */
+/* ========== ROYAL BEAUTIES (皇家红颜 · CASINO ROYALE 3D) TOKENS ========== */
+:root,
 body.skin-vip3d {
   --bg-deep: #09060a;
   --bg-radial: #28101c;
@@ -40,114 +17,10 @@ body.skin-vip3d {
   --card-back-2: #19050a;
   --card-back-stripe: rgba(230, 184, 76, 0.22);
   --card-back-icon: '♠';
+  --text-main: #f6f2eb;
+  --text-muted: #b8a9b2;
   --panel-bg: rgba(16, 11, 16, 0.91);
   --panel-border: rgba(242, 198, 108, 0.22);
-  --text-muted: #b8a9b2;
-}
-
-/* Skin 1: 蛋仔派对 (Eggy Party Toy-Capsule Lounge) */
-body.skin-eggy {
-  --bg-deep: #13122b;
-  --bg-radial: #2a2459;
-  --lamp-color: rgba(255, 214, 70, 0.30);
-  --felt-light: #2bc4b3;
-  --felt-mid: #178f8c;
-  --felt-dark: #0d525c;
-  --rail-light: #ffe055;
-  --rail-dark: #e59318;
-  --rail-border: rgba(255, 245, 190, 0.85);
-  --gold: #ffbe26;
-  --gold-bright: #fff08a;
-  --gold-dim: rgba(255, 208, 54, 0.48);
-  --card-back-1: #ff9f43;
-  --card-back-2: #ff6b81;
-  --card-back-stripe: rgba(255, 255, 255, 0.24);
-  --card-back-icon: '★';
-  --panel-bg: rgba(25, 24, 54, 0.90);
-  --panel-border: rgba(255, 232, 148, 0.28);
-  --text-muted: #b8c2e0;
-}
-
-/* Skin 1: 暗夜酒馆 (Liar's Tavern) */
-body.skin-tavern {
-  --bg-deep: #0a0604;
-  --bg-radial: #28160c;
-  --lamp-color: rgba(255, 170, 68, 0.26);
-  --felt-light: #3d4827;
-  --felt-mid: #232b16;
-  --felt-dark: #11160b;
-  --rail-light: #6a3c20;
-  --rail-dark: #271409;
-  --rail-border: rgba(245, 176, 75, 0.52);
-  --gold: #eda942;
-  --gold-bright: #ffd98a;
-  --card-back-1: #3e1912;
-  --card-back-2: #180906;
-  --card-back-stripe: rgba(237, 169, 66, 0.24);
-  --card-back-icon: '⚜';
-  --panel-bg: rgba(20, 14, 10, 0.91);
-}
-
-/* Skin 2: 午夜赌场 (Monte Carlo Noir) */
-body.skin-noir {
-  --bg-deep: #060a10;
-  --bg-radial: #132436;
-  --lamp-color: rgba(255, 232, 165, 0.18);
-  --felt-light: #187247;
-  --felt-mid: #0e4e30;
-  --felt-dark: #072b1a;
-  --rail-light: #633b25;
-  --rail-dark: #28160e;
-  --rail-border: rgba(230, 184, 76, 0.42);
-  --gold: #e6b84c;
-  --gold-bright: #ffe291;
-  --card-back-1: #1d3966;
-  --card-back-2: #0c1b33;
-  --card-back-stripe: rgba(230, 184, 76, 0.18);
-  --card-back-icon: '♠';
-  --panel-bg: rgba(12, 19, 28, 0.90);
-}
-
-/* Skin 3: 绯红密室 (Crimson Syndicate) */
-body.skin-crimson {
-  --bg-deep: #0d0507;
-  --bg-radial: #2e0c14;
-  --lamp-color: rgba(255, 110, 120, 0.22);
-  --felt-light: #7c1828;
-  --felt-mid: #4e0e19;
-  --felt-dark: #24060b;
-  --rail-light: #352326;
-  --rail-dark: #150c0e;
-  --rail-border: rgba(251, 113, 133, 0.48);
-  --gold: #f59e0b;
-  --gold-bright: #fde08d;
-  --card-back-1: #5c0e1c;
-  --card-back-2: #1f0409;
-  --card-back-stripe: rgba(251, 191, 36, 0.22);
-  --card-back-icon: '♦';
-  --panel-bg: rgba(24, 10, 14, 0.91);
-}
-
-/* Skin 4: 霓虹夜城 (Cyber Tokyo 2099) */
-body.skin-cyber {
-  --bg-deep: #050712;
-  --bg-radial: #181136;
-  --lamp-color: rgba(56, 189, 248, 0.22);
-  --felt-light: #19264a;
-  --felt-mid: #0f1730;
-  --felt-dark: #070b1a;
-  --rail-light: #2b235a;
-  --rail-dark: #110d26;
-  --rail-border: rgba(56, 189, 248, 0.68);
-  --gold: #38bdf8;
-  --gold-bright: #a5f3fc;
-  --gold-dim: rgba(56, 189, 248, 0.42);
-  --card-back-1: #1a1b4b;
-  --card-back-2: #08091f;
-  --card-back-stripe: rgba(56, 189, 248, 0.25);
-  --card-back-icon: '◈';
-  --panel-bg: rgba(10, 14, 30, 0.91);
-  --text-muted: #98aec8;
 }
 
 * {
@@ -616,10 +489,42 @@ html, body {
   transform: translateY(-1px);
 }
 
-.icon-btn.skin-btn {
-  background: rgba(245, 158, 11, 0.16);
-  border-color: var(--gold-dim);
+.icon-btn.bgm-btn.active {
+  background: linear-gradient(135deg, rgba(230, 184, 76, 0.24), rgba(180, 83, 9, 0.26));
+  border-color: var(--gold);
   color: var(--gold-bright);
+  box-shadow: 0 0 12px rgba(230, 184, 76, 0.25);
+}
+
+.home-bgm-btn {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 25;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(16, 11, 16, 0.85);
+  border: 1.5px solid rgba(242, 198, 108, 0.35);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  transition: all 0.2s ease;
+}
+
+.home-bgm-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.home-bgm-btn.active {
+  background: linear-gradient(135deg, rgba(230, 184, 76, 0.24), rgba(120, 32, 52, 0.42));
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6), 0 0 16px rgba(230, 184, 76, 0.28);
 }
 
 .icon-btn.advisor-toggle.active {
